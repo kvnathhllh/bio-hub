@@ -1,2531 +1,888 @@
-<!DOCTYPE html>  <html lang="id">  
-<head>  
-  <meta charset="UTF-8" />  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
-  <title>TTS Cak Lontong — Studio Edition Pro by kvn</title>  
-  <link rel="preconnect" href="https://fonts.googleapis.com" />  
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />  
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />  
-  <style>  
-    :root {  
-      --bg-canvas: #070B14;  
-      --bg-surface: rgba(15, 23, 42, 0.78);  
-      --bg-surface-elevated: rgba(20, 30, 52, 0.92);  
-      --border-hairline: rgba(148, 163, 184, 0.14);  
-      --border-strong: rgba(245, 158, 11, 0.35);  
-      --accent-gold: #F59E0B;  
-      --accent-amber: #FBBF24;  
-      --accent-orange: #EA580C;  
-      --accent-emerald: #10B981;  
-      --accent-blue: #3B82F6;  
-      --accent-rose: #F43F5E;  
-      --text-primary: #F8FAFC;  
-      --text-secondary: #94A3B8;  
-      --text-tertiary: #64748B;  
-      --box-bg: #0B1220;  
-      --box-border: rgba(148, 163, 184, 0.24);  
-      --track-bg: rgba(30, 41, 59, 0.9);  
-      --pill-bg: rgba(15, 23, 42, 0.85);  
-      --shadow-card: 0 18px 36px -14px rgba(0, 0, 0, 0.55);  
-      --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset, var(--shadow-card);  
-    }  body.theme-light {  
-  --bg-canvas: #F8FAFC;  
-  --bg-surface: rgba(255, 255, 255, 0.88);  
-  --bg-surface-elevated: #FFFFFF;  
-  --border-hairline: rgba(15, 23, 42, 0.1);  
-  --border-strong: rgba(217, 119, 6, 0.35);  
-  --text-primary: #0F172A;  
-  --text-secondary: #475569;  
-  --text-tertiary: #64748B;  
-  --box-bg: #FFFFFF;  
-  --box-border: #CBD5E1;  
-  --track-bg: #E2E8F0;  
-  --pill-bg: #F1F5F9;  
-  --shadow-card: 0 14px 30px -12px rgba(15, 23, 42, 0.1);  
-  --shadow-glow: 0 1px 2px rgba(15, 23, 42, 0.04), var(--shadow-card);  
-}  
-
-* {  
-  box-sizing: border-box;  
-  margin: 0;  
-  padding: 0;  
-}  
-
-body {  
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;  
-  background-color: var(--bg-canvas);  
-  background-image:  
-    radial-gradient(ellipse 70% 42% at 10% -5%, rgba(245, 158, 11, 0.15), transparent 65%),  
-    radial-gradient(ellipse 65% 40% at 92% 0%, rgba(59, 130, 246, 0.14), transparent 65%);  
-  color: var(--text-primary);  
-  min-height: 100vh;  
-  line-height: 1.55;  
-  -webkit-font-smoothing: antialiased;  
-  transition: background-color 0.3s ease, color 0.3s ease;  
-}  
-
-body.theme-light {  
-  background-image:  
-    radial-gradient(ellipse 70% 42% at 10% -5%, rgba(245, 158, 11, 0.14), transparent 65%),  
-    radial-gradient(ellipse 65% 40% at 92% 0%, rgba(59, 130, 246, 0.12), transparent 65%);  
-}  
-
-.mono {  
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;  
-  font-variant-numeric: tabular-nums;  
-}  
-
-.surface {  
-  background: var(--bg-surface);  
-  backdrop-filter: blur(18px);  
-  -webkit-backdrop-filter: blur(18px);  
-  border: 1px solid var(--border-hairline);  
-  box-shadow: var(--shadow-glow);  
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;  
-}  
-
-.hidden {  
-  display: none !important;  
-}  
-
-@keyframes shake {  
-  0%, 100% { transform: translateX(0); }  
-  20%, 60% { transform: translateX(-6px); }  
-  40%, 80% { transform: translateX(6px); }  
-}  
-
-.animate-shake {  
-  animation: shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);  
-}  
-
-/* Modals */  
-.modal-overlay {  
-  position: fixed;  
-  inset: 0;  
-  z-index: 50;  
-  display: flex;  
-  align-items: center;  
-  justify-content: center;  
-  padding: 1.15rem;  
-  background: rgba(2, 6, 23, 0.86);  
-  backdrop-filter: blur(12px);  
-  transition: opacity 0.28s ease;  
-}  
-
-body.theme-light .modal-overlay {  
-  background: rgba(15, 23, 42, 0.45);  
-}  
-
-.modal-card {  
-  max-width: 440px;  
-  width: 100%;  
-  border-radius: 24px;  
-  padding: 2rem 1.75rem;  
-  text-align: center;  
-  border: 1px solid var(--border-strong);  
-  background: var(--bg-surface-elevated);  
-}  
-
-.badge-studio {  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.4rem;  
-  padding: 0.32rem 0.8rem;  
-  border-radius: 999px;  
-  background: rgba(245, 158, 11, 0.12);  
-  border: 1px solid rgba(245, 158, 11, 0.28);  
-  color: #D97706;  
-  font-size: 0.7rem;  
-  font-weight: 800;  
-  letter-spacing: 0.07em;  
-  text-transform: uppercase;  
-  margin-bottom: 1.15rem;  
-}  
-
-body:not(.theme-light) .badge-studio {  
-  color: var(--accent-amber);  
-}  
-
-.badge-levelup {  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.4rem;  
-  padding: 0.32rem 0.8rem;  
-  border-radius: 999px;  
-  background: rgba(16, 185, 129, 0.14);  
-  border: 1px solid rgba(16, 185, 129, 0.35);  
-  color: #059669;  
-  font-size: 0.7rem;  
-  font-weight: 800;  
-  letter-spacing: 0.07em;  
-  text-transform: uppercase;  
-  margin-bottom: 1.15rem;  
-}  
-
-body:not(.theme-light) .badge-levelup {  
-  color: #34D399;  
-}  
-
-.hero-icon {  
-  width: 68px;  
-  height: 68px;  
-  margin: 0 auto 1.15rem;  
-  border-radius: 20px;  
-  background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange));  
-  display: flex;  
-  align-items: center;  
-  justify-content: center;  
-  color: #090D16;  
-  box-shadow: 0 12px 24px -8px rgba(245, 158, 11, 0.45);  
-}  
-
-.levelup-icon {  
-  background: linear-gradient(135deg, #10B981, #059669);  
-  color: #052E16;  
-  box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.45);  
-}  
-
-.modal-title {  
-  font-size: 1.65rem;  
-  font-weight: 800;  
-  letter-spacing: -0.02em;  
-  margin-bottom: 0.45rem;  
-}  
-
-.modal-desc {  
-  color: var(--text-secondary);  
-  font-size: 0.88rem;  
-  margin-bottom: 1.15rem;  
-}  
-
-.status-snapshot {  
-  display: grid;  
-  grid-template-columns: 1fr 1fr;  
-  gap: 0.55rem;  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  border-radius: 16px;  
-  padding: 0.75rem 0.85rem;  
-  margin-bottom: 1.15rem;  
-  text-align: left;  
-}  
-
-.snapshot-item-label {  
-  font-size: 0.65rem;  
-  font-weight: 800;  
-  text-transform: uppercase;  
-  letter-spacing: 0.06em;  
-  color: var(--text-tertiary);  
-}  
-
-.snapshot-item-val {  
-  font-size: 0.88rem;  
-  font-weight: 800;  
-  margin-top: 0.12rem;  
-}  
-
-.levelup-box {  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  border-radius: 16px;  
-  padding: 0.95rem 1rem;  
-  margin-bottom: 1.25rem;  
-}  
-
-.levelup-rank {  
-  font-size: 1.15rem;  
-  font-weight: 800;  
-  color: #10B981;  
-  margin: 0.25rem 0 0.35rem;  
-}  
-
-.levelup-next-prompt {  
-  font-size: 0.84rem;  
-  font-weight: 700;  
-  color: var(--text-primary);  
-}  
-
-.mode-picker {  
-  text-align: left;  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  border-radius: 16px;  
-  padding: 0.85rem 0.95rem;  
-  margin-bottom: 1.15rem;  
-}  
-
-.mode-picker-label {  
-  display: block;  
-  font-size: 0.68rem;  
-  font-weight: 800;  
-  text-transform: uppercase;  
-  letter-spacing: 0.07em;  
-  color: var(--text-tertiary);  
-  margin-bottom: 0.5rem;  
-}  
-
-.diff-grid {  
-  display: grid;  
-  grid-template-columns: 1fr 1fr;  
-  gap: 0.5rem;  
-}  
-
-.diff-btn {  
-  padding: 0.62rem 0.75rem;  
-  border-radius: 11px;  
-  background: var(--bg-canvas);  
-  border: 1px solid var(--border-hairline);  
-  color: var(--text-secondary);  
-  font-family: inherit;  
-  font-size: 0.8rem;  
-  font-weight: 700;  
-  cursor: pointer;  
-  transition: all 0.18s ease;  
-}  
-
-body.theme-light .diff-btn {  
-  background: #FFFFFF;  
-}  
-
-.diff-btn.active {  
-  background: rgba(245, 158, 11, 0.14);  
-  border-color: var(--accent-gold);  
-  color: #D97706;  
-}  
-
-body:not(.theme-light) .diff-btn.active {  
-  color: var(--accent-amber);  
-}  
-
-.decline-box {  
-  margin-bottom: 1.15rem;  
-  padding: 0.85rem 0.95rem;  
-  border-radius: 14px;  
-  background: rgba(244, 63, 94, 0.1);  
-  border: 1px solid rgba(244, 63, 94, 0.28);  
-  color: #FDA4AF;  
-  font-size: 0.8rem;  
-}  
-
-body.theme-light .decline-box {  
-  color: #BE123C;  
-}  
-
-.btn-grid {  
-  display: grid;  
-  grid-template-columns: 1fr 1fr;  
-  gap: 0.7rem;  
-}  
-
-.btn {  
-  display: inline-flex;  
-  align-items: center;  
-  justify-content: center;  
-  gap: 0.45rem;  
-  padding: 0.82rem 1.05rem;  
-  border-radius: 13px;  
-  font-family: inherit;  
-  font-weight: 700;  
-  font-size: 0.88rem;  
-  cursor: pointer;  
-  border: 1px solid transparent;  
-  transition: all 0.18s ease;  
-}  
-
-.btn-secondary {  
-  background: var(--pill-bg);  
-  color: var(--text-primary);  
-  border-color: var(--border-hairline);  
-}  
-
-.btn-secondary:hover {  
-  border-color: var(--border-strong);  
-}  
-
-.btn-primary {  
-  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));  
-  color: #090D16;  
-  box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45);  
-}  
-
-.btn-primary:hover {  
-  filter: brightness(1.06);  
-  transform: translateY(-1px);  
-}  
-
-.btn-emerald {  
-  background: linear-gradient(135deg, #10B981, #059669);  
-  color: #062118;  
-  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.4);  
-}  
-
-.btn-emerald:hover {  
-  filter: brightness(1.06);  
-  transform: translateY(-1px);  
-}  
-
-/* Main Container */  
-.container {  
-  max-width: 780px;  
-  margin: 0 auto;  
-  padding: 1.5rem 1rem 3.25rem;  
-}  
-
-/* Header */  
-header {  
-  display: flex;  
-  align-items: center;  
-  justify-content: space-between;  
-  gap: 1rem;  
-  padding: 1rem 1.25rem;  
-  border-radius: 20px;  
-  margin-bottom: 1.1rem;  
-}  
-
-@media (max-width: 700px) {  
-  header {  
-    flex-direction: column;  
-    align-items: stretch;  
-    padding: 1rem;  
-  }  
-  .header-controls {  
-    justify-content: space-between;  
-  }  
-}  
-
-.brand {  
-  display: flex;  
-  align-items: center;  
-  gap: 0.85rem;  
-}  
-
-.brand-icon {  
-  width: 44px;  
-  height: 44px;  
-  border-radius: 13px;  
-  background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange));  
-  display: flex;  
-  align-items: center;  
-  justify-content: center;  
-  color: #090D16;  
-  flex-shrink: 0;  
-  box-shadow: 0 8px 18px -6px rgba(245, 158, 11, 0.45);  
-}  
-
-.brand-tag {  
-  display: inline-block;  
-  font-size: 0.65rem;  
-  font-weight: 800;  
-  text-transform: uppercase;  
-  letter-spacing: 0.08em;  
-  color: #D97706;  
-  background: rgba(245, 158, 11, 0.12);  
-  padding: 0.12rem 0.5rem;  
-  border-radius: 6px;  
-  border: 1px solid rgba(245, 158, 11, 0.25);  
-}  
-
-body:not(.theme-light) .brand-tag {  
-  color: var(--accent-amber);  
-}  
-
-.brand-title {  
-  font-size: 1.15rem;  
-  font-weight: 800;  
-  letter-spacing: -0.015em;  
-  margin-top: 0.12rem;  
-}  
-
-.header-controls {  
-  display: flex;  
-  align-items: center;  
-  gap: 0.45rem;  
-  flex-wrap: wrap;  
-  justify-content: flex-end;  
-}  
-
-.control-pill {  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.35rem;  
-  height: 38px;  
-  padding: 0 0.55rem 0 0.7rem;  
-  border-radius: 11px;  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-}  
-
-.control-pill-label {  
-  font-size: 0.66rem;  
-  font-weight: 800;  
-  color: var(--text-tertiary);  
-  text-transform: uppercase;  
-  letter-spacing: 0.05em;  
-}  
-
-.mode-select {  
-  background: transparent;  
-  border: none;  
-  color: var(--text-primary);  
-  font-family: inherit;  
-  font-size: 0.78rem;  
-  font-weight: 700;  
-  cursor: pointer;  
-  outline: none;  
-}  
-
-.mode-select option {  
-  background: #0F172A;  
-  color: #F8FAFC;  
-}  
-
-body.theme-light .mode-select option {  
-  background: #FFFFFF;  
-  color: #0F172A;  
-}  
-
-.icon-btn {  
-  width: 38px;  
-  height: 38px;  
-  border-radius: 11px;  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  color: var(--text-primary);  
-  cursor: pointer;  
-  display: inline-flex;  
-  align-items: center;  
-  justify-content: center;  
-  transition: all 0.18s ease;  
-}  
-
-.icon-btn:hover {  
-  border-color: var(--border-strong);  
-  color: var(--accent-gold);  
-}  
-
-.icon-btn.active-ambience {  
-  color: #10B981;  
-  border-color: rgba(16, 185, 129, 0.45);  
-  background: rgba(16, 185, 129, 0.12);  
-}  
-
-.icon-btn.muted-btn {  
-  color: var(--text-tertiary);  
-}  
-
-/* Stats Dashboard */  
-.stats-grid {  
-  display: grid;  
-  grid-template-columns: repeat(4, 1fr);  
-  gap: 0.75rem;  
-  margin-bottom: 1.25rem;  
-}  
-
-@media (max-width: 660px) {  
-  .stats-grid {  
-    grid-template-columns: repeat(2, 1fr);  
-  }  
-  .rank-card {  
-    grid-column: span 2;  
-  }  
-}  
-
-.stat-card {  
-  border-radius: 18px;  
-  padding: 0.9rem 1rem;  
-  display: flex;  
-  align-items: center;  
-  gap: 0.75rem;  
-}  
-
-.stat-icon {  
-  width: 38px;  
-  height: 38px;  
-  border-radius: 11px;  
-  display: flex;  
-  align-items: center;  
-  justify-content: center;  
-  flex-shrink: 0;  
-}  
-
-.stat-label {  
-  font-size: 0.72rem;  
-  font-weight: 600;  
-  color: var(--text-secondary);  
-}  
-
-.stat-val {  
-  font-size: 1.25rem;  
-  font-weight: 800;  
-  line-height: 1.2;  
-  margin-top: 0.08rem;  
-}  
-
-.rank-card {  
-  grid-column: span 2;  
-  border-radius: 18px;  
-  padding: 0.9rem 1.05rem;  
-  display: flex;  
-  flex-direction: column;  
-  justify-content: center;  
-}  
-
-.rank-header {  
-  display: flex;  
-  justify-content: space-between;  
-  align-items: center;  
-  margin-bottom: 0.5rem;  
-  font-size: 0.78rem;  
-  font-weight: 700;  
-}  
-
-.xp-track {  
-  width: 100%;  
-  height: 7px;  
-  background: var(--track-bg);  
-  border-radius: 999px;  
-  overflow: hidden;  
-}  
-
-.xp-fill {  
-  height: 100%;  
-  background: linear-gradient(90deg, #10B981, #2DD4BF);  
-  width: 0%;  
-  border-radius: 999px;  
-  transition: width 0.35s ease;  
-}  
-
-/* Game Board */  
-.board {  
-  border-radius: 22px;  
-  padding: 1.65rem 1.5rem;  
-  margin-bottom: 1.35rem;  
-}  
-
-.board-top {  
-  display: flex;  
-  flex-wrap: wrap;  
-  align-items: center;  
-  justify-content: space-between;  
-  gap: 0.65rem;  
-  padding-bottom: 1.15rem;  
-  margin-bottom: 1.45rem;  
-  border-bottom: 1px solid var(--border-hairline);  
-}  
-
-.pill-group {  
-  display: flex;  
-  flex-wrap: wrap;  
-  align-items: center;  
-  gap: 0.45rem;  
-}  
-
-.pill {  
-  padding: 0.34rem 0.72rem;  
-  border-radius: 999px;  
-  font-size: 0.75rem;  
-  font-weight: 700;  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.35rem;  
-}  
-
-.pill-q {  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  color: var(--text-primary);  
-}  
-
-.pill-diff {  
-  background: rgba(59, 130, 246, 0.12);  
-  border: 1px solid rgba(59, 130, 246, 0.28);  
-  color: #2563EB;  
-}  
-
-body:not(.theme-light) .pill-diff {  
-  color: #93C5FD;  
-}  
-
-.pill-streak {  
-  background: rgba(249, 115, 22, 0.12);  
-  border: 1px solid rgba(249, 115, 22, 0.26);  
-  color: #EA580C;  
-}  
-
-body:not(.theme-light) .pill-streak {  
-  color: #FB923C;  
-}  
-
-.pill-timer {  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  color: var(--text-primary);  
-}  
-
-.pill-timer.danger {  
-  background: rgba(244, 63, 94, 0.14);  
-  border-color: rgba(244, 63, 94, 0.42);  
-  color: #E11D48;  
-}  
-
-body:not(.theme-light) .pill-timer.danger {  
-  color: #FB7185;  
-}  
-
-.question-area {  
-  text-align: center;  
-  margin-bottom: 1.65rem;  
-  padding: 0 0.5rem;  
-}  
-
-.logic-tag {  
-  font-size: 0.7rem;  
-  text-transform: uppercase;  
-  letter-spacing: 0.1em;  
-  color: #D97706;  
-  font-weight: 800;  
-  margin-bottom: 0.55rem;  
-}  
-
-body:not(.theme-light) .logic-tag {  
-  color: var(--accent-amber);  
-}  
-
-.question-text {  
-  font-size: clamp(1.18rem, 2.5vw, 1.45rem);  
-  font-weight: 800;  
-  letter-spacing: -0.015em;  
-  color: var(--text-primary);  
-  line-height: 1.45;  
-}  
-
-/* TTS Letter Boxes */  
-.boxes-wrapper {  
-  display: flex;  
-  flex-wrap: wrap;  
-  justify-content: center;  
-  gap: 0.48rem;  
-  margin-bottom: 1.65rem;  
-}  
-
-.tts-box {  
-  width: 46px;  
-  height: 54px;  
-  text-align: center;  
-  font-family: "JetBrains Mono", monospace;  
-  font-size: 1.3rem;  
-  font-weight: 800;  
-  text-transform: uppercase;  
-  border-radius: 12px;  
-  background: var(--box-bg);  
-  border: 1.5px solid var(--box-border);  
-  color: var(--text-primary);  
-  transition: all 0.16s ease;  
-}  
-
-@media (max-width: 480px) {  
-  .tts-box {  
-    width: 40px;  
-    height: 48px;  
-    font-size: 1.15rem;  
-    border-radius: 10px;  
-  }  
-}  
-
-.tts-box:focus {  
-  outline: none;  
-  border-color: var(--accent-gold);  
-  transform: translateY(-2px);  
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);  
-}  
-
-.tts-box.hint-initial {  
-  background: rgba(245, 158, 11, 0.14);  
-  border-color: rgba(245, 158, 11, 0.48);  
-  color: #B45309;  
-}  
-
-body:not(.theme-light) .tts-box.hint-initial {  
-  color: #FCD34D;  
-}  
-
-.tts-box.hint-lifeline {  
-  background: rgba(59, 130, 246, 0.14);  
-  border-color: rgba(59, 130, 246, 0.48);  
-  color: #1D4ED8;  
-}  
-
-body:not(.theme-light) .tts-box.hint-lifeline {  
-  color: #93C5FD;  
-}  
-
-.tts-box.correct {  
-  background: rgba(16, 185, 129, 0.15);  
-  border-color: #10B981;  
-  color: #047857;  
-}  
-
-body:not(.theme-light) .tts-box.correct {  
-  color: #6EE7B7;  
-}  
-
-/* Feedback Banner */  
-.feedback-banner {  
-  margin-bottom: 1.45rem;  
-  padding: 1rem 1.15rem;  
-  border-radius: 16px;  
-  text-align: center;  
-}  
-
-.feedback-banner.success {  
-  background: rgba(16, 185, 129, 0.11);  
-  border: 1px solid rgba(16, 185, 129, 0.34);  
-}  
-
-.feedback-banner.error {  
-  background: rgba(244, 63, 94, 0.11);  
-  border: 1px solid rgba(244, 63, 94, 0.34);  
-}  
-
-.feedback-banner.skipped {  
-  background: rgba(245, 158, 11, 0.11);  
-  border: 1px solid rgba(245, 158, 11, 0.34);  
-}  
-
-.feedback-title {  
-  display: flex;  
-  align-items: center;  
-  justify-content: center;  
-  gap: 0.45rem;  
-  font-weight: 800;  
-  font-size: 0.96rem;  
-  margin-bottom: 0.25rem;  
-}  
-
-.feedback-ans {  
-  font-size: 0.88rem;  
-  font-weight: 800;  
-  color: #D97706;  
-  margin-bottom: 0.25rem;  
-}  
-
-body:not(.theme-light) .feedback-ans {  
-  color: var(--accent-amber);  
-}  
-
-.feedback-exp {  
-  font-size: 0.84rem;  
-  color: var(--text-secondary);  
-}  
-
-.action-row {  
-  display: flex;  
-  justify-content: center;  
-  margin-bottom: 1.6rem;  
-}  
-
-.action-row .btn {  
-  width: 100%;  
-  max-width: 280px;  
-  padding: 0.9rem 1.4rem;  
-  font-size: 0.95rem;  
-}  
-
-/* Lifelines */  
-.lifelines-section {  
-  border-top: 1px solid var(--border-hairline);  
-  padding-top: 1.2rem;  
-}  
-
-.lifelines-top {  
-  display: flex;  
-  flex-wrap: wrap;  
-  align-items: center;  
-  justify-content: space-between;  
-  gap: 0.5rem;  
-  margin-bottom: 0.7rem;  
-}  
-
-.lifelines-label {  
-  font-size: 0.68rem;  
-  text-transform: uppercase;  
-  letter-spacing: 0.09em;  
-  color: var(--text-tertiary);  
-  font-weight: 800;  
-}  
-
-.points-wallet {  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.35rem;  
-  padding: 0.24rem 0.65rem;  
-  border-radius: 999px;  
-  background: rgba(245, 158, 11, 0.12);  
-  border: 1px solid rgba(245, 158, 11, 0.28);  
-  color: #D97706;  
-  font-size: 0.74rem;  
-  font-weight: 800;  
-}  
-
-body:not(.theme-light) .points-wallet {  
-  color: var(--accent-amber);  
-}  
-
-.lifelines-grid {  
-  display: grid;  
-  grid-template-columns: repeat(3, 1fr);  
-  gap: 0.6rem;  
-}  
-
-@media (max-width: 540px) {  
-  .lifelines-grid {  
-    grid-template-columns: 1fr;  
-  }  
-}  
-
-.lifeline-btn {  
-  display: flex;  
-  flex-direction: column;  
-  align-items: stretch;  
-  gap: 0.28rem;  
-  padding: 0.68rem 0.85rem;  
-  border-radius: 12px;  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  color: var(--text-primary);  
-  font-family: inherit;  
-  font-size: 0.8rem;  
-  font-weight: 700;  
-  cursor: pointer;  
-  transition: all 0.18s ease;  
-}  
-
-.lifeline-btn:hover:not(:disabled) {  
-  border-color: var(--border-strong);  
-  transform: translateY(-1px);  
-}  
-
-.lifeline-btn:disabled {  
-  opacity: 0.48;  
-  cursor: not-allowed;  
-}  
-
-.lifeline-row-main {  
-  display: flex;  
-  align-items: center;  
-  justify-content: space-between;  
-  width: 100%;  
-}  
-
-.lifeline-cost-sub {  
-  font-size: 0.68rem;  
-  font-weight: 700;  
-  color: var(--text-secondary);  
-  text-align: left;  
-}  
-
-.lifeline-left {  
-  display: flex;  
-  align-items: center;  
-  gap: 0.45rem;  
-}  
-
-.lifeline-count {  
-  background: var(--track-bg);  
-  padding: 0.16rem 0.52rem;  
-  border-radius: 7px;  
-  font-size: 0.75rem;  
-  font-weight: 800;  
-  color: #D97706;  
-}  
-
-body:not(.theme-light) .lifeline-count {  
-  color: var(--accent-amber);  
-}  
-
-.lifeline-notice {  
-  margin-top: 0.65rem;  
-  padding: 0.65rem 0.85rem;  
-  border-radius: 12px;  
-  background: rgba(244, 63, 94, 0.1);  
-  border: 1px solid rgba(244, 63, 94, 0.28);  
-  color: #FDA4AF;  
-  font-size: 0.78rem;  
-  font-weight: 700;  
-  text-align: center;  
-}  
-
-body.theme-light .lifeline-notice {  
-  color: #BE123C;  
-}  
-
-/* Game Over Board */  
-.gameover-board {  
-  text-align: center;  
-  padding: 2.1rem 1.5rem;  
-}  
-
-.gameover-icon {  
-  width: 64px;  
-  height: 64px;  
-  margin: 0 auto 1rem;  
-  border-radius: 18px;  
-  background: rgba(244, 63, 94, 0.13);  
-  border: 1px solid rgba(244, 63, 94, 0.32);  
-  color: #F43F5E;  
-  display: flex;  
-  align-items: center;  
-  justify-content: center;  
-}  
-
-.gameover-answer-card {  
-  text-align: left;  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-strong);  
-  border-radius: 16px;  
-  padding: 1rem 1.15rem;  
-  margin-bottom: 1.25rem;  
-}  
-
-.summary-grid {  
-  display: grid;  
-  grid-template-columns: repeat(3, 1fr);  
-  gap: 0.75rem;  
-  margin: 1.35rem 0;  
-}  
-
-@media (max-width: 540px) {  
-  .summary-grid {  
-    grid-template-columns: 1fr;  
-  }  
-}  
-
-.summary-box {  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  border-radius: 14px;  
-  padding: 0.9rem;  
-}  
-
-.toast-copy {  
-  margin-bottom: 1rem;  
-  font-size: 0.82rem;  
-  color: #10B981;  
-  font-weight: 700;  
-}  
-
-/* History Section */  
-.history-panel {  
-  border-radius: 22px;  
-  padding: 1.45rem 1.5rem;  
-}  
-
-.history-header {  
-  display: flex;  
-  flex-wrap: wrap;  
-  align-items: center;  
-  justify-content: space-between;  
-  gap: 0.75rem;  
-  margin-bottom: 1rem;  
-  padding-bottom: 0.85rem;  
-  border-bottom: 1px solid var(--border-hairline);  
-}  
-
-.history-title-wrap {  
-  display: flex;  
-  align-items: center;  
-  gap: 0.5rem;  
-  font-weight: 800;  
-  font-size: 0.95rem;  
-}  
-
-.history-sub {  
-  font-size: 0.75rem;  
-  color: var(--text-secondary);  
-  font-weight: 600;  
-}  
-
-.history-actions {  
-  display: flex;  
-  align-items: center;  
-  gap: 0.45rem;  
-  flex-wrap: wrap;  
-}  
-
-.btn-export {  
-  background: rgba(16, 185, 129, 0.12);  
-  border: 1px solid rgba(16, 185, 129, 0.28);  
-  color: #059669;  
-  padding: 0.42rem 0.78rem;  
-  border-radius: 10px;  
-  font-family: inherit;  
-  font-size: 0.75rem;  
-  font-weight: 700;  
-  cursor: pointer;  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.35rem;  
-  transition: background-color 0.18s ease;  
-}  
-
-body:not(.theme-light) .btn-export {  
-  color: #34D399;  
-}  
-
-.btn-export:hover {  
-  background: rgba(16, 185, 129, 0.2);  
-}  
-
-.btn-clear {  
-  background: rgba(244, 63, 94, 0.1);  
-  border: 1px solid rgba(244, 63, 94, 0.25);  
-  color: #E11D48;  
-  padding: 0.42rem 0.78rem;  
-  border-radius: 10px;  
-  font-family: inherit;  
-  font-size: 0.75rem;  
-  font-weight: 700;  
-  cursor: pointer;  
-  display: inline-flex;  
-  align-items: center;  
-  gap: 0.35rem;  
-  transition: background-color 0.18s ease;  
-}  
-
-body:not(.theme-light) .btn-clear {  
-  color: #FB7185;  
-}  
-
-.btn-clear:hover {  
-  background: rgba(244, 63, 94, 0.18);  
-}  
-
-.history-list {  
-  display: flex;  
-  flex-direction: column;  
-  gap: 0.65rem;  
-  max-height: 340px;  
-  overflow-y: auto;  
-  padding-right: 0.15rem;  
-}  
-
-.history-item {  
-  background: var(--pill-bg);  
-  border: 1px solid var(--border-hairline);  
-  border-radius: 14px;  
-  padding: 0.9rem 1rem;  
-}  
-
-.history-item-top {  
-  display: flex;  
-  justify-content: space-between;  
-  align-items: flex-start;  
-  gap: 0.6rem;  
-  margin-bottom: 0.35rem;  
-}  
-
-.history-q {  
-  font-weight: 700;  
-  font-size: 0.88rem;  
-  color: var(--text-primary);  
-}  
-
-.history-meta {  
-  display: flex;  
-  align-items: center;  
-  justify-content: space-between;  
-  gap: 0.5rem;  
-  flex-wrap: wrap;  
-  margin-bottom: 0.25rem;  
-}  
-
-.history-tags {  
-  display: flex;  
-  flex-wrap: wrap;  
-  gap: 0.35rem;  
-  margin-bottom: 0.25rem;  
-}  
-
-.history-rank-pill {  
-  display: inline-block;  
-  font-size: 0.68rem;  
-  font-weight: 800;  
-  color: #059669;  
-  background: rgba(16, 185, 129, 0.12);  
-  border: 1px solid rgba(16, 185, 129, 0.24);  
-  padding: 0.1rem 0.48rem;  
-  border-radius: 6px;  
-}  
-
-body:not(.theme-light) .history-rank-pill {  
-  color: #34D399;  
-}  
-
-.history-mode-pill {  
-  display: inline-block;  
-  font-size: 0.68rem;  
-  font-weight: 800;  
-  color: #2563EB;  
-  background: rgba(59, 130, 246, 0.12);  
-  border: 1px solid rgba(59, 130, 246, 0.25);  
-  padding: 0.1rem 0.48rem;  
-  border-radius: 6px;  
-}  
-
-body:not(.theme-light) .history-mode-pill {  
-  color: #93C5FD;  
-}  
-
-.history-time {  
-  font-size: 0.72rem;  
-  color: var(--text-tertiary);  
-  font-weight: 600;  
-}  
-
-.status-badge {  
-  font-size: 0.66rem;  
-  font-weight: 800;  
-  letter-spacing: 0.04em;  
-  padding: 0.16rem 0.52rem;  
-  border-radius: 6px;  
-  flex-shrink: 0;  
-}  
-
-.status-ok {  
-  background: rgba(16, 185, 129, 0.14);  
-  color: #059669;  
-}  
-
-body:not(.theme-light) .status-ok {  
-  color: #34D399;  
-}  
-
-.status-skip {  
-  background: rgba(244, 63, 94, 0.14);  
-  color: #E11D48;  
-}  
-
-body:not(.theme-light) .status-skip {  
-  color: #FB7185;  
-}  
-
-.history-ans {  
-  font-size: 0.8rem;  
-  font-weight: 800;  
-  color: #D97706;  
-}  
-
-body:not(.theme-light) .history-ans {  
-  color: var(--accent-amber);  
-}  
-
-.history-exp {  
-  font-size: 0.78rem;  
-  color: var(--text-secondary);  
-}
-
-  </style>  
-</head>  
-<body>    <!-- 1. LAYAR AWAL (START CONFIRMATION MODAL) -->    <div id="startModal" class="modal-overlay">  
-    <div class="modal-card">  
-      <div class="badge-studio">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>  
-        <span>Studio Edition Pro by kvn</span>  
-      </div>  <div class="hero-icon">  
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/></svg>  
-  </div>  
-
-  <h1 class="modal-title">Mau Mulai Main?</h1>  
-  <p class="modal-desc">  
-    Siapkan logika di luar nalar. Jawaban di sini selalu benar menurut yang bikin soal, bukan menurut kamus.  
-  </p>  
-
-  <div class="status-snapshot">  
-    <div>  
-      <p class="snapshot-item-label">Gelar Saat Ini</p>  
-      <p id="startRankDisplay" class="snapshot-item-val" style="color: #10B981;">Korban PHP</p>  
-    </div>  
-    <div>  
-      <p class="snapshot-item-label">Poin Tersimpan</p>  
-      <p id="startPointsDisplay" class="snapshot-item-val mono" style="color: #D97706;">0 pts</p>  
-    </div>  
-  </div>  
-
-  <div class="mode-picker">  
-    <span class="mode-picker-label">Pilih Tingkat Kesulitan</span>  
-    <div class="diff-grid">  
-      <button type="button" id="modalDiffNormal" onclick="setDifficulty('normal')" class="diff-btn active">Normal</button>  
-      <button type="button" id="modalDiffHard" onclick="setDifficulty('hard')" class="diff-btn">Mikir Keras</button>  
-    </div>  
-  </div>  
-
-  <div id="declineMessage" class="decline-box hidden">  
-    <p style="font-weight: 700; margin-bottom: 4px;">Yakin nggak mau main?</p>  
-    <p>Padahal soalnya gampang banget, cuma butuh mikir 3 hari 3 malam. Kalau berubah pikiran, klik <b>Ya, Gas Main!</b> di bawah ya!</p>  
-  </div>  
-
-  <div class="btn-grid">  
-    <button onclick="handleDecline()" class="btn btn-secondary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>  
-      <span>Nggak Dulu</span>  
-    </button>  
-
-    <button onclick="startGame()" class="btn btn-primary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>  
-      <span>Ya, Gas Main!</span>  
-    </button>  
-  </div>  
-</div>
-
-  </div>    <!-- 1B. MODAL SELAMAT NAIK TINGKATAN (LEVEL UP) -->    <div id="levelUpModal" class="modal-overlay hidden">  
-    <div class="modal-card">  
-      <div class="badge-levelup">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>  
-        <span>Naik Tingkatan!</span>  
-      </div>  <div class="hero-icon levelup-icon">  
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>  
-  </div>  
-
-  <h2 class="modal-title">Selamat!</h2>  
-  <p class="modal-desc">Kamu resmi naik ke tingkatan baru:</p>  
-
-  <div class="levelup-box">  
-    <p id="levelUpRankTitle" class="levelup-rank">Murid Cak Lontong</p>  
-    <p id="levelUpSubtext" style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.55rem;"></p>  
-    <p class="levelup-next-prompt">Mau lanjut ke tingkatan berikutnya?</p>  
-  </div>  
-
-  <div class="btn-grid">  
-    <button type="button" onclick="chooseLevelUpOption(false)" class="btn btn-secondary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>  
-      <span>Tidak</span>  
-    </button>  
-
-    <button type="button" onclick="chooseLevelUpOption(true)" class="btn btn-emerald">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>  
-      <span>Ya, Lanjut!</span>  
-    </button>  
-  </div>  
-</div>
-
-  </div>    <!-- 1C. POP-UP KONFIRMASI SETELAH PILIHAN NAIK TINGKATAN (GAYA LAYAR AWAL) -->    <div id="postLevelConfirmModal" class="modal-overlay hidden">  
-    <div class="modal-card">  
-      <div class="badge-studio">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>  
-        <span>Konfirmasi Tingkatan</span>  
-      </div>  <div class="hero-icon">  
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/></svg>  
-  </div>  
-
-  <h2 id="postLevelTitle" class="modal-title">Lanjut Main?</h2>  
-  <p id="postLevelDesc" class="modal-desc">  
-    Gelar dan poinmu sudah tercatat. Pilih tindakanmu di bawah ini.  
-  </p>  
-
-  <div class="status-snapshot">  
-    <div>  
-      <p class="snapshot-item-label">Gelar Saat Ini</p>  
-      <p id="postLevelRank" class="snapshot-item-val" style="color: #10B981;">Murid Cak Lontong</p>  
-    </div>  
-    <div>  
-      <p class="snapshot-item-label">Poin Saat Ini</p>  
-      <p id="postLevelPoints" class="snapshot-item-val mono" style="color: #D97706;">0 pts</p>  
-    </div>  
-  </div>  
-
-  <div class="btn-grid">  
-    <button type="button" onclick="confirmPostLevelAction(false)" class="btn btn-secondary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>  
-      <span id="postLevelNoLabel">Selesai Dulu</span>  
-    </button>  
-
-    <button type="button" onclick="confirmPostLevelAction(true)" class="btn btn-primary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>  
-      <span id="postLevelYesLabel">Ya, Gas Main!</span>  
-    </button>  
-  </div>  
-</div>
-
-  </div>    <!-- 2. CONTAINER UTAMA GAME -->    <div class="container">  
-    <header class="surface">  
-      <div class="brand">  
-        <div class="brand-icon">  
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>  
-        </div>  
-        <div>  
-          <span class="brand-tag">Studio Edition by kvn</span>  
-          <h1 class="brand-title">TTS Sulit &amp; Mikir Keras</h1>  
-        </div>  
-      </div>  <div class="header-controls">  
-    <div class="control-pill">  
-      <span class="control-pill-label">Mode</span>  
-      <select id="difficultySelect" onchange="setDifficulty(this.value)" title="Tingkat Kesulitan" class="mode-select">  
-        <option value="normal">Normal</option>  
-        <option value="hard">Mikir Keras</option>  
-      </select>  
-    </div>  
-
-    <div class="control-pill">  
-      <span class="control-pill-label">Latar</span>  
-      <select id="bgThemeSelect" onchange="changeBgTheme(this.value)" title="Latar Kuis" class="mode-select">  
-        <option value="dark">Gelap</option>  
-        <option value="light">Terang</option>  
-      </select>  
-    </div>  
-
-    <button id="ambienceToggle" onclick="toggleAmbience()" title="Mode Suara Latar Kuis" class="icon-btn muted-btn">  
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>  
-    </button>  
-
-    <button id="soundToggle" onclick="toggleSound()" title="Suara Efek" class="icon-btn">  
-      <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>  
-      <svg id="iconSoundOff" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>  
-    </button>  
-  </div>  
-</header>  
-
-<!-- Dashboard Statistik -->  
-<section class="stats-grid">  
-  <div class="surface stat-card">  
-    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.14); color: #3B82F6;">  
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>  
-    </div>  
-    <div>  
-      <p class="stat-label">Poin Aktif</p>  
-      <p id="scoreDisplay" class="stat-val mono">0</p>  
-    </div>  
-  </div>  
-
-  <div class="surface stat-card">  
-    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.14); color: #F59E0B;">  
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>  
-    </div>  
-    <div>  
-      <p class="stat-label">Rekor</p>  
-      <p id="highScoreDisplay" class="stat-val mono" style="color: #D97706;">0</p>  
-    </div>  
-  </div>  
-
-  <div class="surface rank-card">  
-    <div class="rank-header">  
-      <span style="color: #10B981; display: inline-flex; align-items: center; gap: 5px;">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>  
-        <span id="rankTitle">Korban PHP</span>  
-      </span>  
-      <span id="xpText" class="mono" style="color: var(--text-secondary);">0 / 100 XP</span>  
-    </div>  
-    <div class="xp-track">  
-      <div id="xpBar" class="xp-fill"></div>  
-    </div>  
-  </div>  
-</section>  
-
-<!-- 3. AREA PERMAINAN AKTIF -->  
-<main id="gameBoard" class="surface board">  
-  <div class="board-top">  
-    <div class="pill-group">  
-      <span id="questionNumber" class="pill pill-q mono">Soal #1</span>  
-      <span id="difficultyBadge" class="pill pill-diff">Mode: Normal</span>  
-      <span class="pill pill-streak">  
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>  
-        <span>Streak: <span id="streakDisplay" class="mono">0</span></span>  
-      </span>  
-    </div>  
-
-    <div id="timerBadge" class="pill pill-timer">  
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>  
-      <span id="timerDisplay" class="mono">35 d</span>  
-    </div>  
-  </div>  
-
-  <div class="question-area">  
-    <p class="logic-tag">Logika Cak Lontong</p>  
-    <h2 id="questionText" class="question-text">Memuat pertanyaan...</h2>  
-  </div>  
-
-  <div id="letterBoxes" class="boxes-wrapper"></div>  
-
-  <div id="feedbackBanner" class="feedback-banner hidden">  
-    <div id="feedbackTitle" class="feedback-title"></div>  
-    <p id="feedbackAnswer" class="feedback-ans hidden"></p>  
-    <p id="feedbackExplanation" class="feedback-exp"></p>  
-  </div>  
-
-  <div class="action-row">  
-    <button id="submitBtn" onclick="checkAnswer()" class="btn btn-primary">  
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>  
-      <span>Kunci Jawaban</span>  
-    </button>  
-
-    <button id="nextBtn" onclick="nextQuestion()" class="btn btn-emerald hidden">  
-      <span>Soal Berikutnya</span>  
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>  
-    </button>  
-  </div>  
-
-  <div class="lifelines-section">  
-    <div class="lifelines-top">  
-      <p class="lifelines-label">Bantuan Studio (Jatah Gratis / Tukar Poin)</p>  
-      <span class="points-wallet mono">Poin Kamu: <span id="walletPoints">0</span> pts</span>  
-    </div>  
-
-    <div class="lifelines-grid">  
-      <button id="hintBtn" onclick="useHint()" class="lifeline-btn">  
-        <span class="lifeline-row-main">  
-          <span class="lifeline-left">  
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>  
-            <span>Buka 1 Huruf</span>  
-          </span>  
-          <span id="hintCount" class="lifeline-count mono">3</span>  
-        </span>  
-        <span id="hintCostText" class="lifeline-cost-sub mono">Biaya: 15 pts</span>  
-      </button>  
-
-      <button id="timeBtn" onclick="addTime()" class="lifeline-btn">  
-        <span class="lifeline-row-main">  
-          <span class="lifeline-left">  
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>  
-            <span>+15 Detik</span>  
-          </span>  
-          <span id="timeCount" class="lifeline-count mono">2</span>  
-        </span>  
-        <span id="timeCostText" class="lifeline-cost-sub mono">Biaya: 20 pts</span>  
-      </button>  
-
-      <button id="skipBtn" onclick="skipQuestion()" class="lifeline-btn">  
-        <span class="lifeline-row-main">  
-          <span class="lifeline-left">  
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>  
-            <span>Nyerah &amp; Ganti</span>  
-          </span>  
-          <span id="skipCount" class="lifeline-count mono">1</span>  
-        </span>  
-        <span id="skipCostText" class="lifeline-cost-sub mono">Biaya: 30 pts</span>  
-      </button>  
-    </div>  
-
-    <p id="lifelineNotice" class="lifeline-notice hidden"></p>  
-  </div>  
-</main>  
-
-<!-- 4. LAYAR RINGKASAN / WAKTU HABIS -->  
-<section id="gameOverBoard" class="surface board gameover-board hidden">  
-  <div class="gameover-icon">  
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>  
-  </div>  
-  <h2 id="gameOverHeading" style="font-size: 1.45rem; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 0.35rem;">Waktu Habis, Mikirnya Kelamaan!</h2>  
-  <p id="gameOverSubtext" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.1rem;">Tenang, poin dan riwayat tebak-tebakanmu tetap tersimpan aman.</p>  
-
-  <div id="gameOverAnswerBox" class="gameover-answer-card">  
-    <p id="gameOverLastLabel" class="mono" style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #D97706; margin-bottom: 0.3rem;">Soal #1 Terakhir</p>  
-    <p id="gameOverQ" style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;"></p>  
-    <p id="gameOverAns" style="font-size: 0.86rem; font-weight: 800; color: #10B981; margin-bottom: 0.25rem;"></p>  
-    <p id="gameOverExp" style="font-size: 0.82rem; color: var(--text-secondary);"></p>  
-  </div>  
-
-  <div class="summary-grid">  
-    <div class="summary-box">  
-      <p class="stat-label">Poin Tersimpan</p>  
-      <p id="finalScore" class="stat-val mono">0</p>  
-    </div>  
-    <div class="summary-box">  
-      <p class="stat-label">Rekor Tertinggi</p>  
-      <p id="finalHighScore" class="stat-val mono" style="color: #D97706;">0</p>  
-    </div>  
-    <div class="summary-box">  
-      <p class="stat-label">Gelar Saat Ini</p>  
-      <p id="finalRank" class="stat-val" style="font-size: 0.96rem; color: #10B981; margin-top: 4px;">Korban PHP</p>  
-    </div>  
-  </div>  
-
-  <p id="copyToast" class="toast-copy hidden">Ringkasan skor berhasil disalin ke clipboard!</p>  
-
-  <div class="btn-grid" style="max-width: 420px; margin: 0 auto;">  
-    <button onclick="shareScore()" class="btn btn-secondary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>  
-      <span>Bagikan Skor</span>  
-    </button>  
-
-    <button onclick="resetGame()" class="btn btn-primary">  
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>  
-      <span>Main Lagi</span>  
-    </button>  
-  </div>  
-</section>  
-
-<!-- 5. RIWAYAT JAWABAN -->  
-<section class="surface history-panel">  
-  <div class="history-header">  
-    <div class="history-title-wrap">  
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>  
-      <span>Riwayat Jawaban</span>  
-      <span class="history-sub mono">(<span id="historyCount">0</span> Catatan)</span>  
-    </div>  
-
-    <div class="history-actions">  
-      <button onclick="exportHistoryTxt()" class="btn-export" title="Unduh riwayat sebagai file .txt">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>  
-        <span>Ekspor TXT</span>  
-      </button>  
-
-      <button onclick="exportHistoryJson()" class="btn-export" title="Unduh riwayat sebagai file .json">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>  
-        <span>Ekspor JSON</span>  
-      </button>  
-
-      <button onclick="clearHistory()" class="btn-clear">  
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>  
-        <span>Hapus</span>  
-      </button>  
-    </div>  
-  </div>  
-
-  <p id="exportToast" class="toast-copy hidden" style="text-align: right; margin-bottom: 0.65rem;"></p>  
-
-  <div id="historyList" class="history-list">  
-    <p style="text-align: center; font-size: 0.82rem; color: var(--text-secondary); padding: 1.5rem 0;">  
-      Belum ada catatan tebak-tebakan. Ayo mulai jawab!  
-    </p>  
-  </div>  
-</section>
-
-  </div>    <script>  
-    const questionsDB = [  
-      { q: "Hewan yang suka kebersihan?", a: "GAJAH", exp: "Gajah... Gajah-lah kebersihan. Kan himbauan di sekolah-sekolah!", diff: "normal" },  
-      { q: "Matahari tenggelam di sebelah...", a: "GAKADA", exp: "Gak ada! Kalau tenggelam di sebelah rumah, nanti banjir.", diff: "normal" },  
-      { q: "Bendera NKRI warnanya...", a: "CUMADUA", exp: "Cuma dua! Merah dan putih. Masa pelangi?", diff: "normal" },  
-      { q: "Orang yang sering kena tilang polisi biasanya tidak punya...", a: "UANG", exp: "Kalau punya uang damai, nggak jadi ditilang.", diff: "normal" },  
-      { q: "Makanan yang bikin kenyang tapi nggak dimakan?", a: "LIATNASI", exp: "Liat nasi doang kalau lagi puasa mah udah berasa kenyang.", diff: "normal" },  
-      { q: "Kalau lampu merah berhenti, kalau lampu hijau...", a: "JALAN", exp: "Ya jalan masa tidur, diklaksonin orang belakang nanti!", diff: "normal" },  
-      { q: "Burung terbang dengan...", a: "SEMAUNYA", exp: "Semaunya dia dong, masa kita yang ngatur arah terbangnya.", diff: "normal" },  
-      { q: "Roda pedati ada...", a: "DUA", exp: "Memang dua, kenapa mikir yang aneh-aneh sih?", diff: "normal" },  
-      { q: "Kucing kalau lapar bunyinya...", a: "KERONCONG", exp: "Perutnya keroncongan, sama kayak manusia kalau lapar.", diff: "normal" },  
-      { q: "Air beriak tanda tak...", a: "TENANG", exp: "Kalau tenang itu air di dalam botol tertutup.", diff: "normal" },  
-      { q: "Selesai makan biasanya kita minum...", a: "AIR", exp: "Masa minum semen, keras di perut nanti!", diff: "normal" },  
-      { q: "Kaki seribu kalau belok kiri kakinya tinggal...", a: "SERIBU", exp: "Tetap seribu dong, kan cuma belok bukan diamputasi.", diff: "normal" },  
-      { q: "Gajah mati meninggalkan gading, harimau mati meninggalkan...", a: "BELANG", exp: "Kan lorengnya nggak ikut mati, tetap nempel di badannya.", diff: "normal" },  
-      { q: "Benda yang selalu basah padahal nggak pernah kena hujan?", a: "LIDAH", exp: "Setiap hari ngecap dan ngomong, ya basah terus.", diff: "normal" },  
-      { q: "Buah apa yang paling sabar?", a: "MELON", exp: "Melon... meloncat tinggi nggak ngomel-ngomel.", diff: "normal" },  
-      { q: "Ikan bernapas pakai...", a: "INSANG", exp: "Kalau bernapas pakai sedotan namanya ikan kekinian.", diff: "normal" },  
-      { q: "Sebelum tidur kita biasanya menggosok...", a: "GIGI", exp: "Masa menggosok panci, mau masak tengah malam?", diff: "normal" },  
-      { q: "Sapi menghasilkan...", a: "SUSU", exp: "Kalau menghasilkan cicilan itu namanya bukan sapi.", diff: "normal" },  
-      { q: "Tahu bulat digoreng dadakan, lima ratusan...", a: "GURIH", exp: "Kalau pahit berarti gosong.", diff: "normal" },  
-      { q: "Orang yang nggak pernah salah di rumah adalah...", a: "BAYI", exp: "Nangis aja dibela, apalagi salah.", diff: "normal" },  
-      { q: "Bintang di langit jumlahnya...", a: "BANYAK", exp: "Nggak ada yang sanggup ngitung satu-satu kecuali iseng.", diff: "normal" },  
-      { q: "Kalau haus enaknya minum...", a: "ESJERUK", exp: "Asal jangan es teh yang isinya cuma es batu.", diff: "normal" },  
-      { q: "Alat untuk memotong kertas?", a: "GUNTING", exp: "Kalau pakai golok namanya mau menebang dokumen.", diff: "normal" },  
-      { q: "Hewan yang jalannya mundur?", a: "TIDAKADA", exp: "Kecuali lagi parkir paralel.", diff: "normal" },  
-      { q: "Hari setelah Jumat adalah...", a: "SABTU", exp: "Hari yang paling ditunggu kaum rebahan.", diff: "normal" },  
-      { q: "Tempat menyimpan baju di kamar?", a: "LEMARI", exp: "Kalau ditaruh di kursi namanya tumpukan abadi.", diff: "normal" },  
-      { q: "Rasanya gula itu...", a: "MANIS", exp: "Kalau asin berarti ketuker garam.", diff: "normal" },  
-      { q: "Orang yang kerjanya mengadili perkara di sidang?", a: "HAKIM", exp: "Bukan tukang bakso keliling.", diff: "normal" },  
-      { q: "Suara ayam jantan di pagi hari?", a: "KUKURUYUK", exp: "Bukan suara notifikasi alarm HP.", diff: "normal" },  
-      { q: "Benda yang dipakai di kaki sebelum sepatu?", a: "KAOSKAKI", exp: "Supaya kakinya nggak masuk angin.", diff: "normal" },  
-      { q: "Warna langit cerah di siang hari?", a: "BIRU", exp: "Kalau hijau berarti lagi main game.", diff: "normal" },  
-      { q: "Tempat menunggu bus di pinggir jalan?", a: "HALTE", exp: "Kalau nunggu di tengah jalan namanya bahaya.", diff: "normal" },  
-      { q: "Benda yang dipakai menulis di buku?", a: "PULPEN", exp: "Kalau pakai sendok namanya mau makan.", diff: "normal" },  
-      { q: "Hewan yang suka makan wortel?", a: "KELINCI", exp: "Bukan kelinci yang suka lupa waktu.", diff: "normal" },  
-      { q: "Alat untuk melihat waktu di pergelangan tangan?", a: "JAMTANGAN", exp: "Kalau ditaruh di kaki namanya gelang kaki.", diff: "normal" },  
-      { q: "Rasa cabai rawit itu...", a: "PEDAS", exp: "Kalau manis berarti cabainya salah paham.", diff: "normal" },  
-      { q: "Kendaraan beroda dua yang dikayuh?", a: "SEPEDA", exp: "Kalau dikayuh pakai tangan namanya olahraga lengan.", diff: "normal" },  
-      { q: "Bagian tubuh untuk mendengar suara?", a: "TELINGA", exp: "Bukan lutut, ya.", diff: "normal" },  
-      { q: "Musim penghujan identik dengan...", a: "PAYUNG", exp: "Supaya nggak kehujanan pas jalan.", diff: "normal" },  
-      { q: "Tempat menabung uang di bank atau rumah?", a: "CELENGAN", exp: "Kalau dihabisin terus namanya bukan nabung.", diff: "normal" },  
-      { q: "Benda di dapur buat menanak nasi?", a: "RICECOOKER", exp: "Kalau pakai setrika nanti nasinya gepeng.", diff: "normal" },  
-      { q: "Cairan buat cuci tangan biar wangi?", a: "SABUN", exp: "Kalau pakai kecap nanti habis makan langsung lapar lagi.", diff: "normal" },  
-      { q: "Alas kaki yang dipakai di rumah?", a: "SANDAL", exp: "Kalau pakai helm di ruang tamu namanya mau balapan.", diff: "normal" },  
-      { q: "Buah kuning melengkung yang disukai monyet?", a: "PISANG", exp: "Bukan pisang yang lagi galau.", diff: "normal" },  
-      { q: "Tempat tidur yang empuk di kamar?", a: "KASUR", exp: "Kalau tidur di lantai terus namanya hemat ranjang.", diff: "normal" },  
-  
-      { q: "Benda apa yang kalau dipotong malah makin panjang?", a: "JALAN", exp: "Semakin jalan dipotong atau disambung, jaraknya ya makin panjang.", diff: "hard" },  
-      { q: "Kenapa superman pakai baju ketat?", a: "KEKECILAN", exp: "Nyucinya pakai air panas, jadi menyusut.", diff: "hard" },  
-      { q: "Monyet apa yang paling bikin kesel?", a: "MONYETINHP", exp: "Udah ditungguin bales chat-nya, eh cuma dibaca.", diff: "hard" },  
-      { q: "Orang yang paling kuat di dunia?", a: "TUKANGGAS", exp: "Angkat tabung gas 12 kilo tiap hari sambil senyum.", diff: "hard" },  
-      { q: "Kopi apa yang bisa bikin melek tanpa kafein?", a: "KOPIKIRKAN", exp: "Kopikirkan dia peka, padahal nggak.", diff: "hard" },  
-      { q: "Hewan yang paling jago main sulap?", a: "KADAL", exp: "Buntutnya bisa putus terus tumbuh lagi, sulap tingkat dewa.", diff: "hard" },  
-      { q: "Apa bedanya unta sama kangkung?", a: "GAKTAU", exp: "Kan emang beda jenis, masa disamain.", diff: "hard" },  
-      { q: "Kenapa zebra warnanya hitam putih?", a: "MALUPAKAI", exp: "Mau pakai baju warna lain, lemarinya ketinggalan di sabana.", diff: "hard" },  
-      { q: "Tahu apa yang paling menyakitkan?", a: "TAUSALAH", exp: "Tau salah, tapi tetap diulangin. Duh!", diff: "hard" },  
-      { q: "Benda yang punya banyak gigi tapi nggak bisa makan?", a: "SISIR", exp: "Giginya banyak, tapi kerjanya nyisirin rambut doang.", diff: "hard" },  
-      { q: "Kenapa air laut rasanya asin?", a: "IKANASLI", exp: "Kan ikannya udah asin dari sananya.", diff: "hard" },  
-      { q: "Apa yang selalu datang tapi nggak pernah sampai?", a: "BESOK", exp: "Pas besok tiba, namanya udah jadi hari ini.", diff: "hard" },  
-      { q: "Semut apa yang paling besar di dunia?", a: "SEMUTANG", exp: "Semutang-mutangnya orang, nggak segede gajah.", diff: "hard" },  
-      { q: "Orang yang paling sering ditolak tapi tetap semangat?", a: "SALES", exp: "Ditolak seribu kali, senyumnya tetap nomor satu.", diff: "hard" },  
-      { q: "Kenapa pintu selalu ditutup?", a: "BIARGAMASUK", exp: "Biar angin malam atau nyamuk nggak masuk sembarangan.", diff: "hard" },  
-      { q: "Buah apa yang selalu ada di rapat?", a: "BUAHPIKIR", exp: "Kan rapat ngeluarin buah pikiran, bukan buah mangga.", diff: "hard" },  
-      { q: "Lampu apa yang nggak pernah mati meskipun padam?", a: "LAMPUHATI", exp: "Cahaya kehidupan yang selalu menyala.", diff: "hard" },  
-      { q: "Apa yang naik tapi nggak pernah turun?", a: "UMUR", exp: "Umur mah naik terus, nggak bisa di-rollback.", diff: "hard" },  
-      { q: "Kenapa ayam kalau berkokok matanya merem?", a: "HAFALTEKS", exp: "Udah hafal di luar kepala, nggak perlu nyontek.", diff: "hard" },  
-      { q: "Benda apa yang semakin diisi semakin ringan?", a: "BALON", exp: "Ditiup terus makin mengembang dan melayang.", diff: "hard" },  
-      { q: "Kota apa yang isinya ibu-ibu semua?", a: "KOTAKBESI", exp: "Bukan kota ibu-ibu arisan, ya.", diff: "hard" },  
-      { q: "Apa yang dimiliki tapi sering dipakai orang lain?", a: "NAMA", exp: "Nama kita sering dipanggil dan disebut orang lain.", diff: "hard" },  
-      { q: "Kenapa kucing suka tidur di atas keyboard?", a: "CARIHANGAT", exp: "Laptopnya panas, pas buat rebahan.", diff: "hard" },  
-      { q: "Sakit apa yang nggak bisa diobati dokter?", a: "SAKITGIGI", exp: "Harus ke dokter gigi atau pura-pura lupa.", diff: "hard" },  
-      { q: "Benda yang punya leher tapi nggak punya kepala?", a: "BOTOL", exp: "Leher botol doang, kepalanya cuma tutup.", diff: "hard" },  
-      { q: "Kenapa jam dinding bunyinya tik-tok?", a: "PROMOAPP", exp: "Biar nggak kalah saing sama yang lain.", diff: "hard" },  
-      { q: "Apa yang pecah kalau disebut namanya?", a: "RAHASIA", exp: "Begitu diomongin, langsung pecah rahasianya.", diff: "hard" },  
-      { q: "Hewan yang paling pinter akuntansi?", a: "SEMUT", exp: "Barisnya rapi banget, kayak neraca seimbang.", diff: "hard" },  
-      { q: "Kenapa orang kalau bingung garuk-garuk kepala?", a: "GATAL", exp: "Ya karena gatal, masa karena ada Wi-Fi?", diff: "hard" },  
-      { q: "Benda apa yang selalu basah saat mengeringkan sesuatu?", a: "HANDUK", exp: "Tugasnya nyerap air, jadi dia yang basah.", diff: "hard" },  
-      { q: "Kenapa kalender selalu punya tanggal?", a: "BIARGAHARI", exp: "Biar nggak lupa hari dan nggak ketuker jadwal.", diff: "hard" },  
-      { q: "Apa yang punya tangan tapi nggak bisa tepuk tangan?", a: "JAM", exp: "Jarum jam memang disebut tangan jam, tapi nggak bisa tepuk tangan.", diff: "hard" },  
-      { q: "Kenapa bawang bikin orang nangis?", a: "TERHARU", exp: "Terharu pas diiris-iris di talenan.", diff: "hard" },  
-      { q: "Benda apa yang bisa jalan tapi nggak punya kaki?", a: "WAKTU", exp: "Waktu terus berjalan tanpa permisi.", diff: "hard" },  
-      { q: "Kenapa sepatu selalu berpasangan?", a: "BIARNGAKSEPI", exp: "Kalau sendirian nanti kesepian di rak.", diff: "hard" },  
-      { q: "Kenapa kulkas pintunya selalu ditutup?", a: "BIARGAZONK", exp: "Kalau dibuka terus nanti isinya ikutan kedinginan.", diff: "hard" },  
-      { q: "Benda apa yang punya mata tapi nggak bisa melihat?", a: "JARUM", exp: "Lubang jarum jahit disebut mata jarum, bukan mata batin.", diff: "hard" },  
-      { q: "Kenapa kaca spion ada di motor?", a: "LIATBELAKANG", exp: "Biar tahu kalau ada yang ngebut atau ngutang.", diff: "hard" },  
-      { q: "Apa yang basah sebelum dijemur?", a: "BAJUBASAH", exp: "Kalau udah kering mah ngapain dijemur lagi.", diff: "hard" },  
-      { q: "Kenapa buku punya banyak halaman?", a: "BIARGAHAMPAS", exp: "Kalau cuma satu lembar namanya selebaran.", diff: "hard" }  
-    ];  
-  
-    const RANKS = [  
-      { minXp: 0, title: "Korban PHP", desc: "Baru mulai mencerna logika yang belok mendadak." },  
-      { minXp: 100, title: "Murid Cak Lontong", desc: "Mulai paham kalau jawaban logis sering kali salah." },  
-      { minXp: 300, title: "Pakar Logika Nyleneh", desc: "Sudah terbiasa mikir di luar kamus besar." },  
-      { minXp: 600, title: "Profesor Mikir Keras", desc: "Tingkat nalar absurnya mulai sulit ditebak." },  
-      { minXp: 1000, title: "Master Absurd", desc: "Satu frekuensi dengan jawaban paling nyentrik." },  
-      { minXp: 1500, title: "Dewa Nalar Tersesat", desc: "Menembus batas kewarasan kuis pada umumnya." },  
-      { minXp: 2500, title: "Legenda Luar Angkasa", desc: "Tingkatan tertinggi para penakluk tebak-tebakan." }  
-    ];  
-  
-    const LIFELINE_COSTS = {  
-      hint: 15,  
-      time: 20,  
-      skip: 30  
-    };  
-  
-    let difficulty = localStorage.getItem('tts_difficulty') || 'normal';  
-    let bgTheme = localStorage.getItem('tts_bg_theme') || 'dark';  
-    let currentQuestion = null;  
-    let remainingPool = [];  
-    let score = parseInt(localStorage.getItem('tts_points'), 10) || 0;  
-    let highScore = parseInt(localStorage.getItem('tts_highscore'), 10) || 0;  
-    let xp = parseInt(localStorage.getItem('tts_xp'), 10) || 0;  
-    let currentRankTitle = "";  
-    let pendingNextQuestion = false;  
-    let postLevelWantsContinue = true;  
-    let streak = 0;  
-    let questionNum = 1;  
-    let timeLeft = 35;  
-    let timerInterval = null;  
-    let soundEnabled = true;  
-    let ambienceEnabled = false;  
-    let ambienceInterval = null;  
-    let isAnswered = false;  
-  
-    let hintsLeft = 3;  
-    let timeAddsLeft = 2;  
-    let skipsLeft = 1;  
-    let historyData = JSON.parse(localStorage.getItem('tts_history')) || [];  
-  
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;  
-    const audioCtx = AudioContextClass ? new AudioContextClass() : null;  
-  
-    function getModeLabel(modeKey = difficulty) {  
-      return modeKey === 'hard' ? 'Mikir Keras' : 'Normal';  
-    }  
-  
-    function savePointsToStorage() {  
-      localStorage.setItem('tts_points', String(score));  
-    }  
-  
-    function formatDateTimeNow() {  
-      const now = new Date();  
-      const tgl = now.toLocaleDateString('id-ID', {  
-        day: '2-digit',  
-        month: 'short',  
-        year: 'numeric'  
-      });  
-      const jam = now.toLocaleTimeString('id-ID', {  
-        hour: '2-digit',  
-        minute: '2-digit',  
-        second: '2-digit'  
-      });  
-      return `${tgl} • ${jam}`;  
-    }  
-  
-    function playTone(freq, type, duration) {  
-      if (!soundEnabled || !audioCtx) return;  
-      if (audioCtx.state === 'suspended') audioCtx.resume();  
-      const osc = audioCtx.createOscillator();  
-      const gain = audioCtx.createGain();  
-      osc.type = type;  
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);  
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);  
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);  
-      osc.connect(gain);  
-      gain.connect(audioCtx.destination);  
-      osc.start();  
-      osc.stop(audioCtx.currentTime + duration);  
-    }  
-  
-    function playAmbienceNote() {  
-      if (!ambienceEnabled || !audioCtx) return;  
-      if (audioCtx.state === 'suspended') return;  
-      const notes = [261.63, 329.63, 392.00, 493.88, 523.25];  
-      const freq = notes[Math.floor(Math.random() * notes.length)];  
-      const osc = audioCtx.createOscillator();  
-      const gain = audioCtx.createGain();  
-      osc.type = 'sine';  
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);  
-      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);  
-      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.4);  
-      osc.connect(gain);  
-      gain.connect(audioCtx.destination);  
-      osc.start();  
-      osc.stop(audioCtx.currentTime + 1.4);  
-    }  
-  
-    function toggleAmbience() {  
-      ambienceEnabled = !ambienceEnabled;  
-      const btn = document.getElementById('ambienceToggle');  
-      btn.classList.toggle('active-ambience', ambienceEnabled);  
-      btn.classList.toggle('muted-btn', !ambienceEnabled);  
-      if (ambienceEnabled) {  
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();  
-        playAmbienceNote();  
-        ambienceInterval = setInterval(playAmbienceNote, 1800);  
-      } else {  
-        clearInterval(ambienceInterval);  
-      }  
-    }  
-  
-    function changeBgTheme(theme) {  
-      bgTheme = theme === 'light' ? 'light' : 'dark';  
-      localStorage.setItem('tts_bg_theme', bgTheme);  
-      document.body.classList.toggle('theme-light', bgTheme === 'light');  
-      const select = document.getElementById('bgThemeSelect');  
-      if (select) select.value = bgTheme;  
-    }  
-  
-    function setDifficulty(level) {  
-      difficulty = level === 'hard' ? 'hard' : 'normal';  
-      localStorage.setItem('tts_difficulty', difficulty);  
-  
-      const select = document.getElementById('difficultySelect');  
-      if (select) select.value = difficulty;  
-  
-      const modalNormal = document.getElementById('modalDiffNormal');  
-      const modalHard = document.getElementById('modalDiffHard');  
-      if (modalNormal && modalHard) {  
-        modalNormal.classList.toggle('active', difficulty === 'normal');  
-        modalHard.classList.toggle('active', difficulty === 'hard');  
-      }  
-  
-      const diffBadge = document.getElementById('difficultyBadge');  
-      if (diffBadge) {  
-        diffBadge.innerText = `Mode: ${getModeLabel(difficulty)}`;  
-      }  
-  
-      if (document.getElementById('startModal').classList.contains('hidden')) {  
-        refillPoolForDifficulty();  
-        loadQuestion();  
-      }  
-    }  
-  
-    function refillPoolForDifficulty() {  
-      const filtered = questionsDB.filter(item =>  
-        difficulty === 'hard' ? item.diff === 'hard' : item.diff === 'normal'  
-      );  
-      const source = filtered.length > 0 ? filtered : questionsDB;  
-      remainingPool = [...source].sort(() => Math.random() - 0.5);  
-    }  
-  
-    function pickNextQuestionFromPool() {  
-      if (remainingPool.length === 0) {  
-        refillPoolForDifficulty();  
-      }  
-      if (remainingPool.length > 1 && currentQuestion) {  
-        const idx = remainingPool.findIndex(item => item.q !== currentQuestion.q);  
-        if (idx > 0) {  
-          const [chosen] = remainingPool.splice(idx, 1);  
-          return chosen;  
-        }  
-      }  
-      return remainingPool.shift();  
-    }  
-  
-    function handleDecline() {  
-      playTone(220, 'sawtooth', 0.2);  
-      const declineBox = document.getElementById('declineMessage');  
-      declineBox.classList.remove('hidden');  
-      declineBox.classList.remove('animate-shake');  
-      void declineBox.offsetWidth;  
-      declineBox.classList.add('animate-shake');  
-    }  
-  
-    function startGame() {  
-      playTone(523.25, 'sine', 0.15);  
-      setTimeout(() => playTone(659.25, 'sine', 0.2), 100);  
-      const modal = document.getElementById('startModal');  
-      modal.style.opacity = '0';  
-      setTimeout(() => modal.classList.add('hidden'), 280);  
-      initGame();  
-    }  
-  
-    function syncStartModalSnapshot() {  
-      const liveXp = parseInt(localStorage.getItem('tts_xp'), 10);  
-      const livePoints = parseInt(localStorage.getItem('tts_points'), 10);  
-      const effectiveXp = Number.isNaN(liveXp) ? xp : liveXp;  
-      const effectivePoints = Number.isNaN(livePoints) ? score : livePoints;  
-  
-      const rankEl = document.getElementById('startRankDisplay');  
-      const ptsEl = document.getElementById('startPointsDisplay');  
-      if (rankEl) rankEl.innerText = getRank(effectiveXp);  
-      if (ptsEl) ptsEl.innerText = `${effectivePoints} pts`;  
-    }  
-  
-    function initGame() {  
-      changeBgTheme(bgTheme);  
-      currentRankTitle = getRank(xp);  
-      syncStartModalSnapshot();  
-      setDifficulty(difficulty);  
-      refillPoolForDifficulty();  
-      updateStatsUI();  
-      renderHistory();  
-      loadQuestion();  
-    }  
-  
-    function toggleSound() {  
-      soundEnabled = !soundEnabled;  
-      document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);  
-      document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);  
-      document.getElementById('soundToggle').classList.toggle('muted-btn', !soundEnabled);  
-    }  
-  
-    function getRank(currentXp) {  
-      let matched = RANKS[0].title;  
-      for (const item of RANKS) {  
-        if (currentXp >= item.minXp) {  
-          matched = item.title;  
-        }  
-      }  
-      return matched;  
-    }  
-  
-    function getRankMeta(rankTitle) {  
-      return RANKS.find(item => item.title === rankTitle) || RANKS[0];  
-    }  
-  
-    function getNextRankMeta(currentXp) {  
-      return RANKS.find(item => currentXp < item.minXp) || null;  
-    }  
-  
-    function openLevelUpModal(newRank) {  
-      clearInterval(timerInterval);  
-      playTone(523.25, 'sine', 0.12);  
-      setTimeout(() => playTone(659.25, 'sine', 0.12), 110);  
-      setTimeout(() => playTone(783.99, 'sine', 0.22), 220);  
-  
-      const meta = getRankMeta(newRank);  
-      const nextMeta = getNextRankMeta(xp);  
-      document.getElementById('levelUpRankTitle').innerText = newRank;  
-      document.getElementById('levelUpSubtext').innerText = nextMeta  
-        ? `${meta.desc} (Target tingkatan berikutnya: ${nextMeta.minXp} XP)`  
-        : `${meta.desc} (Tingkatan tertinggi tercapai!)`;  
-  
-      document.getElementById('levelUpModal').classList.remove('hidden');  
-    }  
-  
-    function chooseLevelUpOption(wantsContinue) {  
-      postLevelWantsContinue = wantsContinue;  
-      document.getElementById('levelUpModal').classList.add('hidden');  
-  
-      const activeRank = getRank(xp);  
-      document.getElementById('postLevelRank').innerText = activeRank;  
-      document.getElementById('postLevelPoints').innerText = `${score} pts`;  
-  
-      if (wantsContinue) {  
-        document.getElementById('postLevelTitle').innerText = "Gas ke Tingkatan Berikutnya?";  
-        document.getElementById('postLevelDesc').innerText =  
-          "Kamu memilih lanjut mengejar tingkatan di atasnya. Yakin lanjut sekarang?";  
-        document.getElementById('postLevelNoLabel').innerText = "Selesai Dulu";  
-        document.getElementById('postLevelYesLabel').innerText = "Ya, Gas Main!";  
-      } else {  
-        document.getElementById('postLevelTitle').innerText = "Yakin Selesai di Sini?";  
-        document.getElementById('postLevelDesc').innerText =  
-          "Kamu memilih berhenti di tingkatan ini. Poinmu tetap aman tersimpan untuk main lagi nanti.";  
-        document.getElementById('postLevelNoLabel').innerText = "Lihat Ringkasan";  
-        document.getElementById('postLevelYesLabel').innerText = "Tetap Main";  
-      }  
-  
-      document.getElementById('postLevelConfirmModal').classList.remove('hidden');  
-    }  
-  
-    function confirmPostLevelAction(proceed) {  
-      document.getElementById('postLevelConfirmModal').classList.add('hidden');  
-  
-      const shouldContinueGame = postLevelWantsContinue ? proceed : proceed;  
-      postLevelWantsContinue = false;  
-  
-      if (shouldContinueGame) {  
-        if (pendingNextQuestion) {  
-          pendingNextQuestion = false;  
-          questionNum++;  
-          loadQuestion();  
-        }  
-      } else {  
-        pendingNextQuestion = false;  
-        showSessionSummary(  
-          `Selesai di Tingkatan ${getRank(xp)}`,  
-          "Poin dan gelar saat ini sudah tersimpan. Kamu bisa memakainya di permainan berikutnya."  
-        );  
-      }  
-    }  
-  
-    function showLifelineNotice(msg) {  
-      const notice = document.getElementById('lifelineNotice');  
-      notice.innerText = msg;  
-      notice.classList.remove('hidden');  
-      clearTimeout(notice._timer);  
-      notice._timer = setTimeout(() => notice.classList.add('hidden'), 4200);  
-    }  
-  
-    function hideLifelineNotice() {  
-      const notice = document.getElementById('lifelineNotice');  
-      notice.classList.add('hidden');  
-    }  
-  
-    function getNeededQuestionsText(cost) {  
-      const basePerQuestion = difficulty === 'hard' ? 15 : 10;  
-      const deficit = Math.max(1, cost - score);  
-      const needed = Math.ceil(deficit / basePerQuestion);  
-      return `Poinmu kurang ${deficit} pts. Jawab benar sekitar ${needed} soal lagi (+${basePerQuestion} pts/soal di mode ${getModeLabel(difficulty)}) untuk cukup!`;  
-    }  
-  
-    function consumeLifelineOrPoints(type) {  
-      const cost = LIFELINE_COSTS[type];  
-      if (type === 'hint' && hintsLeft > 0) {  
-        hintsLeft--;  
-        return { ok: true, mode: 'free' };  
-      }  
-      if (type === 'time' && timeAddsLeft > 0) {  
-        timeAddsLeft--;  
-        return { ok: true, mode: 'free' };  
-      }  
-      if (type === 'skip' && skipsLeft > 0) {  
-        skipsLeft--;  
-        return { ok: true, mode: 'free' };  
-      }  
-  
-      if (score >= cost) {  
-        score -= cost;  
-        savePointsToStorage();  
-        return { ok: true, mode: 'points', cost };  
-      }  
-  
-      return { ok: false, cost };  
-    }  
-  
-    function updateStatsUI() {  
-      document.getElementById('scoreDisplay').innerText = score;  
-      document.getElementById('walletPoints').innerText = score;  
-      document.getElementById('highScoreDisplay').innerText = highScore;  
-      document.getElementById('streakDisplay').innerText = streak;  
-      document.getElementById('questionNumber').innerText = `Soal #${questionNum}`;  
-      document.getElementById('difficultyBadge').innerText = `Mode: ${getModeLabel(difficulty)}`;  
-  
-      const activeRank = getRank(xp);  
-      document.getElementById('rankTitle').innerText = activeRank;  
-      syncStartModalSnapshot();  
-  
-      const currentIdx = RANKS.findIndex(r => r.title === activeRank);  
-      const currentMin = RANKS[currentIdx]?.minXp || 0;  
-      const nextMin = RANKS[currentIdx + 1]?.minXp || null;  
-  
-      let progress = 100;  
-      let xpLabel = `${xp} XP (MAX)`;  
-      if (nextMin !== null) {  
-        const span = nextMin - currentMin;  
-        const gained = Math.max(0, xp - currentMin);  
-        progress = Math.min(100, Math.round((gained / span) * 100));  
-        xpLabel = `${gained} / ${span} XP`;  
-      }  
-  
-      document.getElementById('xpText').innerText = xpLabel;  
-      document.getElementById('xpBar').style.width = `${progress}%`;  
-  
-      document.getElementById('hintCount').innerText = hintsLeft;  
-      document.getElementById('timeCount').innerText = timeAddsLeft;  
-      document.getElementById('skipCount').innerText = skipsLeft;  
-  
-      document.getElementById('hintCostText').innerText = hintsLeft > 0  
-        ? `Gratis (${hintsLeft}x) • Lalu ${LIFELINE_COSTS.hint} pts`  
-        : `Tukar Poin: ${LIFELINE_COSTS.hint} pts`;  
-  
-      document.getElementById('timeCostText').innerText = timeAddsLeft > 0  
-        ? `Gratis (${timeAddsLeft}x) • Lalu ${LIFELINE_COSTS.time} pts`  
-        : `Tukar Poin: ${LIFELINE_COSTS.time} pts`;  
-  
-      document.getElementById('skipCostText').innerText = skipsLeft > 0  
-        ? `Gratis (${skipsLeft}x) • Lalu ${LIFELINE_COSTS.skip} pts`  
-        : `Tukar Poin: ${LIFELINE_COSTS.skip} pts`;  
-  
-      document.getElementById('hintBtn').disabled = isAnswered;  
-      document.getElementById('timeBtn').disabled = isAnswered;  
-      document.getElementById('skipBtn').disabled = isAnswered;  
-    }  
-  
-    function loadQuestion() {  
-      isAnswered = false;  
-      pendingNextQuestion = false;  
-      hideLifelineNotice();  
-      clearInterval(timerInterval);  
-  
-      timeLeft = difficulty === 'hard' ? 25 : 35;  
-      updateTimerUI();  
-  
-      document.getElementById('feedbackBanner').classList.add('hidden');  
-      document.getElementById('feedbackAnswer').classList.add('hidden');  
-      document.getElementById('submitBtn').classList.remove('hidden');  
-      document.getElementById('nextBtn').classList.add('hidden');  
-  
-      currentQuestion = pickNextQuestionFromPool();  
-      document.getElementById('questionText').innerText = currentQuestion.q;  
-  
-      const boxContainer = document.getElementById('letterBoxes');  
-      boxContainer.innerHTML = '';  
-  
-      for (let i = 0; i < currentQuestion.a.length; i++) {  
-        const input = document.createElement('input');  
-        input.type = 'text';  
-        input.maxLength = 1;  
-        input.className = 'tts-box';  
-  
-        input.addEventListener('input', (e) => {  
-          e.target.value = e.target.value.replace(/[^a-zA-Z]/g, '').toUpperCase();  
-          if (e.target.value) {  
-            for (let next = i + 1; next < currentQuestion.a.length; next++) {  
-              if (!boxContainer.children[next].disabled) {  
-                boxContainer.children[next].focus();  
-                break;  
-              }  
-            }  
-          }  
-        });  
-  
-        input.addEventListener('keydown', (e) => {  
-          if (e.key === 'Backspace' && !e.target.value) {  
-            for (let prev = i - 1; prev >= 0; prev--) {  
-              if (!boxContainer.children[prev].disabled) {  
-                boxContainer.children[prev].focus();  
-                break;  
-              }  
-            }  
-          } else if (e.key === 'Enter') {  
-            checkAnswer();  
-          }  
-        });  
-  
-        boxContainer.appendChild(input);  
-      }  
-  
-      if (difficulty === 'normal') {  
-        const randomIdx = Math.floor(Math.random() * currentQuestion.a.length);  
-        const firstHintBox = boxContainer.children[randomIdx];  
-        firstHintBox.value = currentQuestion.a[randomIdx];  
-        firstHintBox.disabled = true;  
-        firstHintBox.classList.add('hint-initial');  
-      }  
-  
-      for (let box of boxContainer.children) {  
-        if (!box.disabled) {  
-          box.focus();  
-          break;  
-        }  
-      }  
-  
-      updateStatsUI();  
-      startTimer();  
-    }  
-  
-    function startTimer() {  
-      timerInterval = setInterval(() => {  
-        timeLeft--;  
-        updateTimerUI();  
-        if (timeLeft <= 5 && timeLeft > 0) playTone(440, 'sine', 0.08);  
-        if (timeLeft <= 0) {  
-          clearInterval(timerInterval);  
-          triggerGameOver();  
-        }  
-      }, 1000);  
-    }  
-  
-    function updateTimerUI() {  
-      document.getElementById('timerDisplay').innerText = `${timeLeft} d`;  
-      const badge = document.getElementById('timerBadge');  
-      if (timeLeft <= 10) {  
-        badge.classList.add('danger');  
-      } else {  
-        badge.classList.remove('danger');  
-      }  
-    }  
-  
-    function checkAnswer() {  
-      if (isAnswered || !currentQuestion) return;  
-      const current = currentQuestion;  
-      const boxes = document.getElementById('letterBoxes').children;  
-      let userAnswer = '';  
-      for (let box of boxes) {  
-        userAnswer += box.value.toUpperCase();  
-      }  
-  
-      if (userAnswer.length < current.a.length) {  
-        const container = document.getElementById('letterBoxes');  
-        container.classList.remove('animate-shake');  
-        void container.offsetWidth;  
-        container.classList.add('animate-shake');  
-        playTone(180, 'sawtooth', 0.15);  
-        return;  
-      }  
-  
-      const banner = document.getElementById('feedbackBanner');  
-      const title = document.getElementById('feedbackTitle');  
-      const ansEl = document.getElementById('feedbackAnswer');  
-      const exp = document.getElementById('feedbackExplanation');  
-  
-      if (userAnswer === current.a) {  
-        isAnswered = true;  
-        hideLifelineNotice();  
-        clearInterval(timerInterval);  
-        playTone(587.33, 'sine', 0.12);  
-        setTimeout(() => playTone(880, 'sine', 0.25), 100);  
-  
-        const basePoints = difficulty === 'hard' ? 15 : 10;  
-        const points = basePoints + (streak * 2);  
-        score += points;  
-        streak++;  
-        xp += difficulty === 'hard' ? 35 : 25;  
-  
-        if (score > highScore) {  
-          highScore = score;  
-          localStorage.setItem('tts_highscore', String(highScore));  
-        }  
-        savePointsToStorage();  
-        localStorage.setItem('tts_xp', String(xp));  
-  
-        const newRank = getRank(xp);  
-        const leveledUp = newRank !== currentRankTitle;  
-        currentRankTitle = newRank;  
-  
-        for (let box of boxes) {  
-          box.disabled = true;  
-          box.classList.add('correct');  
-        }  
-  
-        banner.className = 'feedback-banner success';  
-        title.innerHTML = `<span style="color: #10B981;">BENAR! (+${points} Poin)</span>`;  
-        ansEl.classList.remove('hidden');  
-        ansEl.innerText = `Jawaban: ${current.a}`;  
-        exp.innerText = current.exp;  
-  
-        document.getElementById('submitBtn').classList.add('hidden');  
-        document.getElementById('nextBtn').classList.remove('hidden');  
-  
-        saveHistory(current.q, current.a, current.exp, true, newRank, getModeLabel(difficulty));  
-        updateStatsUI();  
-  
-        if (leveledUp) {  
-          pendingNextQuestion = true;  
-          openLevelUpModal(newRank);  
-        }  
-      } else {  
-        streak = 0;  
-        playTone(150, 'sawtooth', 0.25);  
-        const container = document.getElementById('letterBoxes');  
-        container.classList.remove('animate-shake');  
-        void container.offsetWidth;  
-        container.classList.add('animate-shake');  
-  
-        banner.className = 'feedback-banner error';  
-        title.innerHTML = `<span style="color: #F43F5E;">SALAH! Coba mikir lebih tidak masuk akal lagi.</span>`;  
-        ansEl.classList.add('hidden');  
-        exp.innerText = "Hint: Jangan gunakan logika buku pelajaran.";  
-        updateStatsUI();  
-      }  
-    }  
-  
-    function showAnswerDirectly(reasonText) {  
-      if (isAnswered || !currentQuestion) return;  
-      isAnswered = true;  
-      clearInterval(timerInterval);  
-  
-      const current = currentQuestion;  
-      const boxes = document.getElementById('letterBoxes').children;  
-      for (let i = 0; i < boxes.length; i++) {  
-        boxes[i].value = current.a[i];  
-        boxes[i].disabled = true;  
-      }  
-  
-      const banner = document.getElementById('feedbackBanner');  
-      const title = document.getElementById('feedbackTitle');  
-      const ansEl = document.getElementById('feedbackAnswer');  
-      const exp = document.getElementById('feedbackExplanation');  
-  
-      banner.className = 'feedback-banner skipped';  
-      title.innerHTML = `<span style="color: #F59E0B;">${reasonText}</span>`;  
-      ansEl.classList.remove('hidden');  
-      ansEl.innerText = `Jawabannya: ${current.a}`;  
-      exp.innerText = current.exp;  
-  
-      document.getElementById('submitBtn').classList.add('hidden');  
-      document.getElementById('nextBtn').classList.remove('hidden');  
-  
-      saveHistory(current.q, current.a, current.exp, false, getRank(xp), getModeLabel(difficulty));  
-      updateStatsUI();  
-    }  
-  
-    function nextQuestion() {  
-      questionNum++;  
-      loadQuestion();  
-    }  
-  
-    function useHint() {  
-      if (isAnswered || !currentQuestion) return;  
-      const current = currentQuestion;  
-      const boxes = document.getElementById('letterBoxes').children;  
-      const emptyIndices = [];  
-  
-      for (let i = 0; i < boxes.length; i++) {  
-        if (!boxes[i].disabled && boxes[i].value.toUpperCase() !== current.a[i]) {  
-          emptyIndices.push(i);  
-        }  
-      }  
-  
-      if (emptyIndices.length === 0) {  
-        showLifelineNotice("Semua kotak huruf sudah terbuka.");  
-        return;  
-      }  
-  
-      const res = consumeLifelineOrPoints('hint');  
-      if (!res.ok) {  
-        playTone(180, 'sawtooth', 0.18);  
-        showLifelineNotice(getNeededQuestionsText(res.cost));  
-        return;  
-      }  
-  
-      const pick = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];  
-      boxes[pick].value = current.a[pick];  
-      boxes[pick].disabled = true;  
-      boxes[pick].classList.add('hint-lifeline');  
-      playTone(600, 'sine', 0.15);  
-      hideLifelineNotice();  
-      updateStatsUI();  
-    }  
-  
-    function addTime() {  
-      if (isAnswered) return;  
-      const res = consumeLifelineOrPoints('time');  
-      if (!res.ok) {  
-        playTone(180, 'sawtooth', 0.18);  
-        showLifelineNotice(getNeededQuestionsText(res.cost));  
-        return;  
-      }  
-  
-      timeLeft += 15;  
-      playTone(700, 'sine', 0.15);  
-      hideLifelineNotice();  
-      updateTimerUI();  
-      updateStatsUI();  
-    }  
-  
-    function skipQuestion() {  
-      if (isAnswered || !currentQuestion) return;  
-      const res = consumeLifelineOrPoints('skip');  
-      if (!res.ok) {  
-        playTone(180, 'sawtooth', 0.18);  
-        showLifelineNotice(getNeededQuestionsText(res.cost));  
-        return;  
-      }  
-  
-      streak = 0;  
-      playTone(300, 'triangle', 0.2);  
-      hideLifelineNotice();  
-      showAnswerDirectly("NYERAH! Jawabannya langsung ditampilin:");  
-    }  
-  
-    function showSessionSummary(heading, subtext) {  
-      clearInterval(timerInterval);  
-      const current = currentQuestion || questionsDB[0];  
-  
-      document.getElementById('gameBoard').classList.add('hidden');  
-      document.getElementById('gameOverBoard').classList.remove('hidden');  
-  
-      document.getElementById('gameOverHeading').innerText = heading;  
-      document.getElementById('gameOverSubtext').innerText = subtext;  
-      document.getElementById('gameOverLastLabel').innerText = `Soal #${questionNum} Terakhir`;  
-      document.getElementById('gameOverQ').innerText = `Pertanyaan: ${current.q}`;  
-      document.getElementById('gameOverAns').innerText = `Jawabannya: ${current.a}`;  
-      document.getElementById('gameOverExp').innerText = current.exp;  
-  
-      document.getElementById('finalScore').innerText = `${score} pts`;  
-      document.getElementById('finalHighScore').innerText = highScore;  
-      document.getElementById('finalRank').innerText = getRank(xp);  
-    }  
-  
-    function triggerGameOver() {  
-      const current = currentQuestion || questionsDB[0];  
-      if (!isAnswered) {  
-        saveHistory(current.q, current.a, current.exp, false, getRank(xp), getModeLabel(difficulty));  
-      }  
-  
-      showSessionSummary(  
-        "Waktu Habis, Mikirnya Kelamaan!",  
-        "Tenang, poin dan riwayat tebak-tebakanmu tetap tersimpan aman untuk main berikutnya."  
-      );  
-    }  
-  
-    function resetGame() {  
-      streak = 0;  
-      questionNum = 1;  
-      hintsLeft = 3;  
-      timeAddsLeft = 2;  
-      skipsLeft = 1;  
-      pendingNextQuestion = false;  
-      postLevelWantsContinue = false;  
-  
-      document.getElementById('levelUpModal').classList.add('hidden');  
-      document.getElementById('postLevelConfirmModal').classList.add('hidden');  
-      document.getElementById('gameOverBoard').classList.add('hidden');  
-      document.getElementById('gameBoard').classList.remove('hidden');  
-      initGame();  
-    }  
-  
-    function shareScore() {  
-      const text = `TTS Cak Lontong Studio Edition by kvn\nPoin Tersimpan: ${score} pts | Rekor: ${highScore}\nGelar: ${getRank(xp)}\nBerani adu logika?`;  
-      navigator.clipboard.writeText(text).then(() => {  
-        const toast = document.getElementById('copyToast');  
-        toast.classList.remove('hidden');  
-        setTimeout(() => toast.classList.add('hidden'), 3000);  
-      });  
-    }  
-  
-    function showExportNotice(msg) {  
-      const toast = document.getElementById('exportToast');  
-      toast.innerText = msg;  
-      toast.classList.remove('hidden');  
-      clearTimeout(toast._timer);  
-      toast._timer = setTimeout(() => toast.classList.add('hidden'), 3000);  
-    }  
-  
-    function downloadFile(content, filename, mimeType) {  
-      const blob = new Blob([content], { type: mimeType });  
-      const url = URL.createObjectURL(blob);  
-      const a = document.createElement('a');  
-      a.href = url;  
-      a.download = filename;  
-      document.body.appendChild(a);  
-      a.click();  
-      document.body.removeChild(a);  
-      URL.revokeObjectURL(url);  
-    }  
-  
-    function exportHistoryTxt() {  
-      if (historyData.length === 0) {  
-        showExportNotice('Belum ada riwayat jawaban untuk diekspor.');  
-        return;  
-      }  
-      const lines = [  
-        'RIWAYAT JAWABAN — TTS CAK LONTONG STUDIO EDITION PRO BY KVN',  
-        `Diekspor pada: ${formatDateTimeNow()}`,  
-        `Total Catatan: ${historyData.length}`,  
-        `Poin Tersimpan: ${score} pts | Rekor Tertinggi: ${highScore} | Gelar: ${getRank(xp)}`,  
-        '====================================================',  
-        ''  
-      ];  
-      historyData.forEach((item, index) => {  
-        lines.push(`${index + 1}. [${item.isCorrect ? 'TERJAWAB' : 'TERLEWAT'}] (${item.timestamp || '-'})`);  
-        lines.push(`   Mode       : ${item.modeLabel || getModeLabel(difficulty)}`);  
-        lines.push(`   Tingkatan  : ${item.rankAtTime || getRank(xp)}`);  
-        lines.push(`   Pertanyaan : ${item.q}`);  
-        lines.push(`   Jawaban    : ${item.a}`);  
-        lines.push(`   Penjelasan : ${item.exp}`);  
-        lines.push('');  
-      });  
-      const stamp = new Date().toISOString().slice(0, 10);  
-      downloadFile(lines.join('\n'), `riwayat-tts-cak-lontong-${stamp}.txt`, 'text/plain;charset=utf-8');  
-      showExportNotice('Riwayat berhasil diekspor ke file .TXT');  
-    }  
-  
-    function exportHistoryJson() {  
-      if (historyData.length === 0) {  
-        showExportNotice('Belum ada riwayat jawaban untuk diekspor.');  
-        return;  
-      }  
-      const payload = {  
-        exportedAt: formatDateTimeNow(),  
-        stats: {  
-          points: score,  
-          highScore,  
-          xp,  
-          rank: getRank(xp),  
-          totalRecords: historyData.length  
-        },  
-        history: historyData  
-      };  
-      const stamp = new Date().toISOString().slice(0, 10);  
-      downloadFile(JSON.stringify(payload, null, 2), `riwayat-tts-cak-lontong-${stamp}.json`, 'application/json;charset=utf-8');  
-      showExportNotice('Riwayat berhasil diekspor ke file .JSON');  
-    }  
-  
-    function saveHistory(q, a, exp, isCorrect, rankAtTime, modeLabel) {  
-      historyData.unshift({  
-        q,  
-        a,  
-        exp,  
-        isCorrect,  
-        rankAtTime: rankAtTime || getRank(xp),  
-        modeLabel: modeLabel || getModeLabel(difficulty),  
-        timestamp: formatDateTimeNow()  
-      });  
-      if (historyData.length > 30) historyData.pop();  
-      localStorage.setItem('tts_history', JSON.stringify(historyData));  
-      renderHistory();  
-    }  
-  
-    function renderHistory() {  
-      const list = document.getElementById('historyList');  
-      document.getElementById('historyCount').innerText = historyData.length;  
-  
-      if (historyData.length === 0) {  
-        list.innerHTML = `<p style="text-align: center; font-size: 0.82rem; color: var(--text-secondary); padding: 1.5rem 0;">Belum ada catatan tebak-tebakan. Ayo mulai jawab!</p>`;  
-        return;  
-      }  
-  
-      list.innerHTML = historyData.map(item => `  
-        <div class="history-item">  
-          <div class="history-item-top">  
-            <div>  
-              <div class="history-tags">  
-                <span class="history-mode-pill">Mode: ${item.modeLabel || getModeLabel(difficulty)}</span>  
-                <span class="history-rank-pill">Tingkatan: ${item.rankAtTime || getRank(xp)}</span>  
-              </div>  
-              <p class="history-q">${item.q}</p>  
-            </div>  
-            <span class="status-badge ${item.isCorrect ? 'status-ok' : 'status-skip'}">  
-              ${item.isCorrect ? 'TERJAWAB' : 'TERLEWAT'}  
-            </span>  
-          </div>  
-          <div class="history-meta">  
-            <p class="history-ans" style="margin-bottom: 0;">Jawaban: ${item.a}</p>  
-            <span class="history-time mono">${item.timestamp || '-'}</span>  
-          </div>  
-          <p class="history-exp">${item.exp}</p>  
-        </div>  
-      `).join('');  
-    }  
-  
-    function clearHistory() {  
-      historyData = [];  
-      localStorage.removeItem('tts_history');  
-      renderHistory();  
-    }  
-  
-    changeBgTheme(bgTheme);  
-    setDifficulty(difficulty);  
-    syncStartModalSnapshot();  
-    renderHistory();  
-  </script> 
-</body>  
-</html>  
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kvnathhllh | Official Bio Links</title>
+    
+    <!-- Skema Warna Sistem Browser -->
+    <meta name="color-scheme" content="dark">
+
+    <!-- Favicon (Ikon Tab Browser) -->
+    <link rel="icon" href="https://files.catbox.moe/s1cyco.jpg" type="image/jpeg">
+
+    <!-- Meta Tags untuk SEO & Preview Share -->
+    <meta name="description" content="Official link in bio for kvnathhllh. Tech Enthusiast & Content Creator.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="kvnathhllh | Official Links">
+    <meta property="og:description" content="Connect with kvnathhllh across social media platforms.">
+    <meta property="og:image" content="https://files.catbox.moe/s1cyco.jpg">
+    <meta property="og:url" content="https://kvnathhllh.my.id">
+
+    <!-- Twitter Cards (X) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="kvnathhllh | Official Links">
+    <meta name="twitter:description" content="Connect with kvnathhllh across social media platforms.">
+    <meta name="twitter:image" content="https://files.catbox.moe/s1cyco.jpg">
+
+    <!-- Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at bottom, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 12px;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.5s ease;
+        }
+
+        /* Layar Preloader (Pemuatan Awal) */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-spinner {
+            width: 45px;
+            height: 45px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #fbbf24;
+            border-radius: 50%;
+            animation: spinLoader 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+
+        @keyframes spinLoader {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ambient Dynamic Nebula (Latar Awal Estetik) */
+        .nebula-glow {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.08) 40%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 1;
+            animation: nebulaPulse 10s infinite ease-in-out alternate;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes nebulaPulse {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.9; }
+        }
+
+        body.video-active .nebula-glow {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Background Videos Preloaded */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        #bg-video1, #bg-video2 {
+            object-fit: cover;
+            object-position: center center; 
+        }
+
+        .bg-video.active {
+            opacity: 1;
+        }
+
+        /* Watermark Sumber Video TikTok */
+        .watermark {
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .watermark.hidden {
+            opacity: 0;
+            visibility: hidden;
+            max-height: 0;
+            margin-top: 0;
+            padding: 0;
+            border: none;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .watermark i {
+            color: #fbbf24;
+            font-size: 12px;
+        }
+
+        .watermark span {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24;
+            border-radius: 3px;
+        }
+
+        /* Background Stars & Meteor Container */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        body.video-active .stars-container {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: var(--opacity);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.4); opacity: 1; }
+        }
+
+        .dust-particle {
+            position: absolute;
+            background: rgba(251, 191, 36, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp var(--duration) infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        .meteor {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(251, 191, 36, 0.8), transparent);
+            border-radius: 999px;
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
+            animation: shootMeteor linear forwards;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @keyframes shootMeteor {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-38deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-120vw) translateY(90vh) rotate(-38deg);
+                opacity: 0;
+            }
+        }
+
+        .citylight-glow {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 100px;
+            background: radial-gradient(ellipse at bottom, rgba(245, 158, 11, 0.25) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 100%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        body.video-active .citylight-glow {
+            opacity: 0;
+        }
+
+        /* Container Card & Entrance Animation */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 24px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: background 0.5s ease, border-color 0.5s ease, backdrop-filter 0.5s ease;
+            
+            animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        body.video-active .container {
+            background: rgba(15, 23, 42, 0.15);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Music Controller */
+        .music-controller {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+        }
+
+        .speaker-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fbbf24;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .speaker-btn:hover {
+            transform: scale(1.08);
+            background: rgba(245, 158, 11, 0.2);
+        }
+
+        .music-menu {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            width: 140px;
+            transform-origin: top right;
+            transition: all 0.2s ease;
+        }
+
+        .music-menu.hidden {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .music-menu button {
+            background: transparent;
+            border: none;
+            color: #f8fafc;
+            text-align: left;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .music-menu button i {
+            color: #fbbf24;
+            width: 14px;
+            text-align: center;
+        }
+
+        .music-menu button:hover {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+        }
+
+        /* Profile & Entrance Animation */
+        .profile-img-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+            animation: profileBounce 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+        }
+
+        @keyframes profileBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .profile-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid #fbbf24;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        @keyframes vinylSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-img.spinning {
+            animation: vinylSpin 15s linear infinite;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            animation: fadeIn 0.6s ease 0.4s backwards;
+        }
+
+        p.bio {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 500;
+            margin-bottom: 8px;
+            animation: fadeIn 0.6s ease 0.5s backwards;
+        }
+
+        /* Badge Status Interaktif (Available for Projects) */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #4ade80;
+            font-weight: 600;
+            margin-bottom: 16px;
+            animation: fadeIn 0.6s ease 0.55s backwards;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulseDot 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Links List */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: fadeIn 0.6s ease 0.6s backwards;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .link-btn i {
+            font-size: 18px;
+            width: 20px;
+            height: 18px;
+            text-align: center;
+            color: #fbbf24;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .link-btn img.custom-icon {
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: contain;
+        }
+
+        .link-btn span {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .link-btn:hover {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            font-weight: 700;
+        }
+
+        .link-btn:hover i {
+            color: #0f172a;
+            filter: brightness(0);
+        }
+
+        /* Action Buttons */
+        .share-btn {
+            margin-top: 12px;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+
+        .share-btn:hover {
+            color: #fbbf24;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Layar Preloader (Pemuatan Awal) -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading Bio Links...</div>
+    </div>
+
+    <!-- Dynamic Nebula Glow -->
+    <div class="nebula-glow"></div>
+
+    <!-- Background Videos -->
+    <video id="bg-video1" class="bg-video" src="https://files.catbox.moe/zkw6yy.mp4" muted loop playsinline preload="auto"></video>
+    <video id="bg-video2" class="bg-video" src="https://files.catbox.moe/1wkocl.mp4" muted loop playsinline preload="auto"></video>
+
+    <!-- Audio Elemen -->
+    <audio id="audio1" src="https://mp3tourl.com/audio/1791727675825-d2d0a41a-8860-44b5-9bbe-be9a22a69250.mp3" preload="auto" loop></audio>
+    <audio id="audio2" src="https://mp3tourl.com/audio/1791727764492-32759a8e-627d-4f40-8284-6bea96741e8d.mp3" preload="auto" loop></audio>
+
+    <!-- Stars Container -->
+    <div class="stars-container" id="stars"></div>
+    
+    <!-- Ambient Glow -->
+    <div class="citylight-glow"></div>
+
+    <div class="container">
+        <!-- Music Controller -->
+        <div class="music-controller">
+            <button class="speaker-btn" onclick="triggerVibrate(); toggleMusicMenu();" title="Atur Musik">
+                <i class="fa-solid fa-volume-xmark" id="speaker-icon"></i>
+            </button>
+            <div class="music-menu hidden" id="music-menu">
+                <button onclick="triggerVibrate(); playAudio(1)"><i class="fa-solid fa-music"></i> Audio 1</button>
+                <button onclick="triggerVibrate(); playAudio(2)"><i class="fa-solid fa-music"></i> Audio 2</button>
+                <button onclick="triggerVibrate(); muteAudio()"><i class="fa-solid fa-volume-xmark"></i> Matikan</button>
+            </div>
+        </div>
+
+        <!-- Foto Profil -->
+        <div class="profile-img-wrapper">
+            <img src="https://files.catbox.moe/s1cyco.jpg" alt="kvnathhllh" class="profile-img" id="profile-img">
+        </div>
+        
+        <!-- Nama & Bio -->
+        <h1>kvnathhllh</h1>
+        <p class="bio">Tech Enthusiast & Content Creator</p>
+
+        <!-- Badge Status (Available for Work) -->
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            <span>Available for Projects</span>
+        </div>
+
+        <!-- Tautan Media Sosial -->
+        <div class="links-list">
+            <!-- WhatsApp-->
+            <a href="https://wa.me/6283193302012?text=Halo%20Kak%20Kevin,%20saya%20ingin%20berdiskusi%20mengenai%20proyek%20website,%20tools,%20atau%20kerja%20sama%20bisnis." target="_blank" rel="noopener noreferrer" class="link-btn" onclick="triggerVibrate()">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp (Business & Collab)</span>
+                <div style="width: 20px;"></div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/vinnzyofc" target="_blank" rel="noopener noreferrer" class="link-btn" onclick="triggerVibrate()">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+                <div style="width: 20px;"></div>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://tiktok.com/@vinnzyofc" target="_blank" rel="noopener noreferrer" class="link-btn" onclick="triggerVibrate()">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+                <div style="width: 20px;"></div>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/kvnathhllh" target="_blank" rel="noopener noreferrer" class="link-btn" onclick="triggerVibrate()">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+                <div style="width: 20px;"></div>
+            </a>
+
+            <!-- My Portfolio -->
+            <a href="https://bykaj.my.id" target="_blank" rel="noopener noreferrer" class="link-btn" onclick="triggerVibrate()">
+                <img src="https://files.catbox.moe/31tzqx.png" alt="Portfolio Icon" class="custom-icon">
+                <span>My Portfolio</span>
+                <div style="width: 20px;"></div>
+            </a>
+
+            <!-- Lynk.id -->
+            <a href="https://lynk.id/kvnathhllh" target="_blank" rel="noopener noreferrer" class="link-btn" onclick="triggerVibrate()">
+                <i class="fa-solid fa-link"></i>
+                <span>Lynk.id</span>
+                <div style="width: 20px;"></div>
+            </a>
+        </div>
+
+        <!-- Tombol Salin Link -->
+        <button class="share-btn" onclick="triggerVibrate(); copyLink();">
+            <i class="fa-regular fa-copy"></i> <span id="copy-text">Salin Link Website</span>
+        </button>
+
+        <!-- Watermark Sumber Video TikTok -->
+        <div class="watermark hidden" id="video-watermark">
+            <i class="fa-brands fa-tiktok"></i>
+            <span>Source Video & Music:</span>
+            <span id="watermark-user">@rmdnreyy_</span>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2026 kvnathhllh.my.id
+        </div>
+    </div>
+
+    <!-- Script Javascript -->
+    <script>
+        // Hilangkan Preloader saat halaman selesai dimuat
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('fade-out');
+            }, 300);
+        });
+
+        // Fungsi Getar Halus (Haptic Feedback untuk HP)
+        function triggerVibrate() {
+            if ("vibrate" in navigator) {
+                navigator.vibrate(35);
+            }
+        }
+
+        const starsContainer = document.getElementById('stars');
+        const numberOfStars = 60;
+        const numberOfDust = 15;
+
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const size = Math.random() * 2 + 1;
+            const duration = Math.random() * 3 + 2;
+            const opacity = Math.random();
+
+            star.style.left = `${x}%`;
+            star.style.top = `${y}%`;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.setProperty('--duration', `${duration}s`);
+            star.style.setProperty('--opacity', opacity);
+
+            starsContainer.appendChild(star);
+        }
+
+        for (let i = 0; i < numberOfDust; i++) {
+            const dust = document.createElement('div');
+            dust.classList.add('dust-particle');
+
+            const x = Math.random() * 100;
+            const size = Math.random() * 2 + 1;
+            const duration = Math.random() * 8 + 6;
+
+            dust.style.left = `${x}%`;
+            dust.style.width = `${size}px`;
+            dust.style.height = `${size}px`;
+            dust.style.setProperty('--duration', `${duration}s`);
+
+            starsContainer.appendChild(dust);
+        }
+
+        function spawnMeteor() {
+            if (document.body.classList.contains('video-active')) return;
+
+            const meteor = document.createElement('div');
+            meteor.classList.add('meteor');
+
+            const startX = Math.random() * window.innerWidth + window.innerWidth * 0.2;
+            const startY = Math.random() * (window.innerHeight * 0.4);
+            const length = Math.random() * 80 + 100;
+            const duration = Math.random() * 1.2 + 0.8;
+
+            meteor.style.left = `${startX}px`;
+            meteor.style.top = `${startY}px`;
+            meteor.style.width = `${length}px`;
+            meteor.style.animationDuration = `${duration}s`;
+
+            starsContainer.appendChild(meteor);
+
+            setTimeout(() => {
+                meteor.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(() => {
+            spawnMeteor();
+        }, 2200);
+
+        const audio1 = document.getElementById('audio1');
+        const audio2 = document.getElementById('audio2');
+        const speakerIcon = document.getElementById('speaker-icon');
+        const profileImg = document.getElementById('profile-img');
+        const musicMenu = document.getElementById('music-menu');
+        const bgVideo1 = document.getElementById('bg-video1');
+        const bgVideo2 = document.getElementById('bg-video2');
+        const videoWatermark = document.getElementById('video-watermark');
+        const watermarkUser = document.getElementById('watermark-user');
+
+        function toggleMusicMenu() {
+            musicMenu.classList.toggle('hidden');
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!document.querySelector('.music-controller').contains(e.target)) {
+                musicMenu.classList.add('hidden');
+            }
+        });
+
+        function stopAllAudio() {
+            audio1.pause();
+            audio1.currentTime = 0;
+            audio2.pause();
+            audio2.currentTime = 0;
+
+            bgVideo1.pause();
+            bgVideo1.currentTime = 0;
+            bgVideo2.pause();
+            bgVideo2.currentTime = 0;
+            bgVideo1.classList.remove('active');
+            bgVideo2.classList.remove('active');
+        }
+
+        function playAudio(trackNumber) {
+            stopAllAudio();
+
+            if (trackNumber === 1) {
+                audio1.play().catch(err => console.log(err));
+                bgVideo1.play().catch(err => console.log(err));
+                bgVideo1.classList.add('active');
+                watermarkUser.innerText = "@rmdnreyy_";
+            } else if (trackNumber === 2) {
+                audio2.play().catch(err => console.log(err));
+                bgVideo2.play().catch(err => console.log(err));
+                bgVideo2.classList.add('active');
+                watermarkUser.innerText = "@lyrics_musicyou";
+            }
+
+            document.body.classList.add('video-active');
+            videoWatermark.classList.remove('hidden');
+
+            speakerIcon.className = "fa-solid fa-volume-high";
+            profileImg.classList.add('spinning');
+            musicMenu.classList.add('hidden');
+        }
+
+        function muteAudio() {
+            if (profileImg.classList.contains('spinning')) {
+                const st = window.getComputedStyle(profileImg);
+                const tr = st.getPropertyValue("transform");
+                
+                if (tr !== "none") {
+                    const values = tr.split('(')[1].split(')')[0].split(',');
+                    const a = values[0];
+                    const b = values[1];
+                    let currentAngle = Math.round(Math.atan2(b, a) * (180 / Math.PI));
+                    if (currentAngle < 0) currentAngle += 360;
+
+                    const remainingDegrees = 360 - (currentAngle % 360);
+                    const finishDuration = (remainingDegrees / 360) * 15; 
+
+                    // Menggunakan 'linear' agar kecepatannya konstan stabil sama persis
+                    profileImg.style.transition = `transform ${finishDuration}s linear`;
+                    profileImg.style.transform = `rotate(${currentAngle + remainingDegrees}deg)`;
+
+                    setTimeout(() => {
+                        profileImg.classList.remove('spinning');
+                        profileImg.style.transition = 'none';
+                        profileImg.style.transform = 'none';
+                    }, finishDuration * 1000);
+                } else {
+                    profileImg.classList.remove('spinning');
+                }
+            } else {
+                profileImg.classList.remove('spinning');
+            }
+
+            stopAllAudio();
+
+            document.body.classList.remove('video-active');
+            videoWatermark.classList.add('hidden');
+
+            speakerIcon.className = "fa-solid fa-volume-xmark";
+            musicMenu.classList.add('hidden');
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            const copyText = document.getElementById('copy-text');
+            copyText.innerText = 'Link Tersalin!';
+            setTimeout(() => {
+                copyText.innerText = 'Salin Link Website';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
